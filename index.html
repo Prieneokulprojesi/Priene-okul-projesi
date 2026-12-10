@@ -12,24 +12,27 @@
 .support-count strong{font:700 1.8rem Georgia,serif;color:#9f3445;min-width:2ch}
 .support-note{font-size:.82rem;color:#68747d;margin:14px auto 0;max-width:650px}
 
-/* İnteraktif Priene haritası */
-.priene-map-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:18px;align-items:stretch}
-.priene-map-board{position:relative;min-height:390px;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#d9e0d2,#e8dfc9 55%,#d3d9c8);border:1px solid #d7d0c1}
-.priene-map-board:before,.priene-map-board:after{content:"";position:absolute;background:#c4b89e;opacity:.7;border:2px solid #b2a486}
-.priene-map-board:before{width:130%;height:24px;left:-12%;top:47%;transform:rotate(-18deg);border-left:0;border-right:0}
-.priene-map-board:after{height:130%;width:20px;left:53%;top:-15%;transform:rotate(24deg);border-top:0;border-bottom:0}
-.map-hill{position:absolute;border:2px solid #aeb89e;border-radius:50%;background:#cbd4bb88}
-.map-hill.one{width:42%;height:36%;left:4%;top:8%}.map-hill.two{width:35%;height:30%;right:5%;bottom:7%}
-.map-label{position:absolute;z-index:1;color:#56624e;font-size:.75rem;font-weight:bold;letter-spacing:.08em}
-.map-pin{position:absolute;z-index:2;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:999px;background:#14283d;color:#fff;min-width:38px;height:38px;padding:0 10px;font-weight:bold;box-shadow:0 3px 12px #172b3a55;cursor:pointer}
+/* İnteraktif Priene haritası – tarihî kent planı üzerinde keşif noktaları */
+.priene-map-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:18px;align-items:start}
+.priene-map-shell{background:#f4f0e7;border:1px solid #ded5c5;border-radius:15px;padding:12px}
+.priene-map-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.priene-map-toolbar button{border:1px solid #d4c7b1;background:#fff;border-radius:8px;padding:8px 12px;color:var(--navy);font-weight:bold;cursor:pointer}
+.priene-map-viewport{position:relative;overflow:hidden;border-radius:10px;background:#fff;border:1px solid #d7d0c1;touch-action:pan-y}
+.priene-map-canvas{position:relative;width:100%;transform:scale(1);transform-origin:center center;transition:transform .2s ease}
+.priene-map-canvas>img{display:block;width:100%;height:auto}
+.map-pin{position:absolute;z-index:2;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:2px solid #fff;border-radius:50%;background:#14283d;color:#fff;width:clamp(29px,3.6vw,39px);height:clamp(29px,3.6vw,39px);padding:0;font-size:.9rem;font-weight:bold;box-shadow:0 2px 9px #172b3a66;cursor:pointer}
 .map-pin:hover,.map-pin:focus{background:#a77b3e;outline:3px solid #f0d5a8}
-.map-pin.active{background:#9f3445;transform:translate(-50%,-50%) scale(1.12)}
-.map-detail{border:1px solid #e6ddcf;background:#f8f5ee;border-radius:13px;padding:16px;min-height:390px}
+.map-pin.active{background:#9f3445;outline:3px solid #f0d5a8;transform:translate(-50%,-50%) scale(1.12)}
+.map-pin:after{content:attr(data-short);position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);white-space:nowrap;font-size:.66rem;font-weight:bold;color:#14283d;background:#fffdf8;border:1px solid #d9cdbb;border-radius:5px;padding:1px 5px;box-shadow:0 1px 4px #172b3a22}
+.priene-map-caption{font-size:.78rem;color:#6d716c;margin:9px 2px 2px}
+.map-detail{border:1px solid #e6ddcf;background:#f8f5ee;border-radius:13px;padding:16px;min-height:390px;position:sticky;top:85px}
 .map-detail img{display:block;width:100%;height:205px;object-fit:cover;border-radius:9px;margin:0 0 12px;background:#e8e2d7}
 .map-detail h3{margin:0 0 8px;color:var(--navy);font: bold 1.25rem Georgia,serif}
 .map-detail p{margin:7px 0}
 .map-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.map-legend span{background:#fff;border:1px solid #e6ddcf;border-radius:20px;padding:5px 9px;font-size:.82rem}
+.map-legend button{background:#fff;border:1px solid #e6ddcf;border-radius:20px;padding:7px 10px;font-size:.82rem;color:var(--navy);cursor:pointer}
+.map-legend button.active{background:var(--navy);color:white;border-color:var(--navy)}
+@media(max-width:720px){.priene-map-layout{grid-template-columns:1fr}.map-detail{position:static;min-height:0}.map-detail img{height:190px}.priene-map-shell{padding:8px}.map-pin:after{display:none}}
 @media(max-width:720px){.priene-map-layout{grid-template-columns:1fr}.priene-map-board{min-height:340px}.map-detail{min-height:0}}
 
 /* Ekran uyumu ve erişilebilir mobil gezinme */
@@ -138,27 +141,30 @@ a,button{touch-action:manipulation}
 <!-- VİDEO ARŞİVİ: Yeni videolar yalnızca bu bölümde toplanır. -->
 
 <section id="interactive-map">
-<h2 class="lang-tr">Priene İnteraktif Haritası</h2><h2 class="lang-en">Interactive Map of Priene</h2>
-<p class="lang-tr">Haritadaki numaralara dokunarak antik kentin önemli yapılarını keşfedin. Bu şema, yapıları tanıtmak için hazırlanmış temsili bir yerleşim çizimidir; ölçekli arkeolojik plan değildir.</p>
-<p class="lang-en">Select a numbered marker to explore important monuments. This is an illustrative orientation diagram, not a measured archaeological plan.</p>
+<h2 class="lang-tr">Priene İnteraktif Keşif Haritası</h2><h2 class="lang-en">Interactive Discovery Map of Priene</h2>
+<p class="lang-tr">Priene'nin tarihî kent planı üzerinde işaretli noktalara dokunarak önemli yapıları keşfedin. Yakınlaştırma kontrolleriyle planı daha ayrıntılı inceleyebilirsiniz.</p>
+<p class="lang-en">Explore important monuments by selecting markers on a historical plan of Priene. Use the zoom controls to inspect the plan in more detail.</p>
 <div class="priene-map-layout">
-<div>
-<div class="priene-map-board" role="group" aria-label="Priene yapılarını seçmek için etkileşimli şema">
-<div class="map-hill one"></div><div class="map-hill two"></div>
-<span class="map-label" style="left:7%;top:7%">MYKALE YAMAÇLARI</span><span class="map-label" style="right:7%;top:12%">ANTİK YERLEŞİM</span><span class="map-label" style="left:8%;bottom:8%">TERASLAR</span>
-<button class="map-pin" style="left:48%;top:37%" type="button" data-place="athena" aria-label="Athena Tapınağı">1</button>
-<button class="map-pin" style="left:73%;top:58%" type="button" data-place="theatre" aria-label="Antik Tiyatro">2</button>
-<button class="map-pin" style="left:32%;top:65%" type="button" data-place="agora" aria-label="Agora">3</button>
-<button class="map-pin" style="left:58%;top:78%" type="button" data-place="bouleuterion" aria-label="Bouleuterion">4</button>
-<button class="map-pin" style="left:16%;top:39%" type="button" data-place="walls" aria-label="Kent Surları">5</button>
-</div>
-<div class="map-legend"><span>1 Athena Tapınağı</span><span>2 Tiyatro</span><span>3 Agora</span><span>4 Bouleuterion</span><span>5 Kent Surları</span></div>
-<p class="note lang-tr">Not: İşaretler tanıtım amaçlıdır; kesin konum ve ölçek bilgisi olarak kullanılmamalıdır.</p><p class="note lang-en">Note: Markers are illustrative and should not be used as precise coordinates or scale information.</p>
+<div class="priene-map-shell">
+<div class="priene-map-toolbar"><strong class="lang-tr">Tarihî kent planı</strong><strong class="lang-en">Historical city plan</strong><div><button type="button" id="mapZoomOut" aria-label="Uzaklaştır">−</button> <button type="button" id="mapZoomIn" aria-label="Yakınlaştır">+</button> <button type="button" id="mapZoomReset"><span class="lang-tr">Sıfırla</span><span class="lang-en">Reset</span></button></div></div>
+<div class="priene-map-viewport"><div class="priene-map-canvas" id="prieneMapCanvas">
+<img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/c/c4/Plan_of_Priene%2C_in_Griechische_Stadeanlagen_Wellcome_M0009550.jpg" alt="Wellcome Collection tarafından yayımlanan Priene tarihî kent planı; kent surları, topografya ve ızgara planlı yerleşim görülüyor.">
+<button class="map-pin active" style="--x:59%;--y:63%" type="button" data-place="athena" data-short="Athena" aria-label="Athena Tapınağı">1</button>
+<button class="map-pin" style="--x:63%;--y:59%" type="button" data-place="theatre" data-short="Tiyatro" aria-label="Antik Tiyatro">2</button>
+<button class="map-pin" style="--x:49%;--y:70%" type="button" data-place="agora" data-short="Agora" aria-label="Agora">3</button>
+<button class="map-pin" style="--x:57%;--y:68%" type="button" data-place="bouleuterion" data-short="Meclis" aria-label="Bouleuterion">4</button>
+<button class="map-pin" style="--x:84%;--y:73%" type="button" data-place="walls" data-short="Surlar" aria-label="Kent Surları">5</button>
+<button class="map-pin" style="--x:47%;--y:80%" type="button" data-place="stadium" data-short="Stadyum" aria-label="Stadyum">6</button>
+<button class="map-pin" style="--x:40%;--y:54%" type="button" data-place="acropolis" data-short="Akropolis" aria-label="Akropolis">7</button>
+</div></div>
+<div class="map-legend"><button type="button" class="active" data-place-link="athena">1 · Athena</button><button type="button" data-place-link="theatre">2 · Tiyatro</button><button type="button" data-place-link="agora">3 · Agora</button><button type="button" data-place-link="bouleuterion">4 · Bouleuterion</button><button type="button" data-place-link="walls">5 · Surlar</button><button type="button" data-place-link="stadium">6 · Stadyum</button><button type="button" data-place-link="acropolis">7 · Akropolis</button></div>
+<p class="priene-map-caption lang-tr">Plan: A. von Gerkan, 1924; Wellcome Collection / Wikimedia Commons, CC BY 4.0. İşaretler eğitim amaçlı yaklaşık konumları gösterir; hassas ölçüm veya navigasyon verisi değildir.</p><p class="priene-map-caption lang-en">Plan: A. von Gerkan, 1924; Wellcome Collection / Wikimedia Commons, CC BY 4.0. Markers indicate approximate educational locations, not surveyed coordinates or navigation data.</p>
+<a class="priene-map-caption" href="https://commons.wikimedia.org/wiki/File:Plan_of_Priene,_in_Griechische_Stadeanlagen_Wellcome_M0009550.jpg" target="_blank" rel="noopener">Planın kaynağı ve lisansı / Map source and licence</a>
 </div>
 <article class="map-detail" id="mapDetail" aria-live="polite">
 <img loading="lazy" decoding="async" id="mapDetailImage" src="https://rotarih.com.tr/g/priene/c032-800.webp" alt="Priene Athena Tapınağı">
 <h3 id="mapDetailTitle">Athena Tapınağı</h3>
-<p id="mapDetailText">Haritadaki bir numaralı noktayı seçerek yapı hakkında bilgi edinebilirsiniz.</p>
+<p id="mapDetailText">Haritadaki bir noktayı seçerek yapı hakkında bilgi edinebilirsiniz.</p>
 <p class="note" id="mapDetailSource">Görsel: Priene Athena Tapınağı.</p>
 </article>
 </div>
@@ -420,20 +426,29 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closePrieneGa
 <script>
 (()=>{
  const places={
-  athena:{tr:"Athena Tapınağı",en:"Temple of Athena",descTr:"Priene'nin en tanınmış anıtsal yapısıdır. Athena Polias'a adanmış İyon düzenindeki tapınak, kentin kutsal alanının merkezinde yer alır. Günümüze ulaşan sütunları yapının etkileyici ölçeğini gösterir.",descEn:"One of Priene's best-known monuments, this Ionic temple was dedicated to Athena Polias. Its surviving columns convey the scale of the sanctuary.",img:"https://rotarih.com.tr/g/priene/c032-800.webp",alt:"Priene Athena Tapınağı'nın ayakta kalan sütunları",source:"Görsel: Priene Athena Tapınağı."},
+  athena:{tr:"Athena Tapınağı",en:"Temple of Athena",descTr:"Priene'nin en tanınmış anıtsal yapılarından biridir. Athena Polias'a adanmış İyon düzenindeki tapınak, kentin kutsal alanında yer alır. Günümüze ulaşan sütunları yapının mimari ölçeğini gösterir.",descEn:"One of Priene's best-known monuments, this Ionic temple was dedicated to Athena Polias. Its surviving columns convey the scale of the sanctuary.",img:"https://rotarih.com.tr/g/priene/c032-800.webp",alt:"Priene Athena Tapınağı'nın ayakta kalan sütunları",source:"Görsel: Priene Athena Tapınağı."},
   theatre:{tr:"Antik Tiyatro",en:"Ancient Theatre",descTr:"Priene tiyatrosu, yamaç araziden yararlanılarak düzenlenmiş antik gösteri yapılarındandır. Oturma sıraları ve sahne alanı, kentteki kamusal yaşamın izlerini taşır.",descEn:"The theatre uses the natural slope of the site. Its seating area and stage preserve evidence of public and cultural life in ancient Priene.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Theater_of_Priene.jpg?width=1000",alt:"Priene antik tiyatrosu",source:"Görsel: Priene antik tiyatrosu."},
   agora:{tr:"Agora",en:"Agora",descTr:"Agora, antik kentte ticaretin, buluşmaların ve kamusal yaşamın odak noktalarından biriydi. Çevresindeki kamusal yapılarla birlikte kent merkezinin önemli bir bölümünü oluşturuyordu.",descEn:"The agora was a focal point for trade, meeting and civic life, forming an important part of the city's public centre.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Agora_of_Priene.jpg?width=1000",alt:"Priene agorası",source:"Görsel: Priene agorası."},
-  bouleuterion:{tr:"Bouleuterion",en:"Bouleuterion",descTr:"Bouleuterion, kent meclisinin toplandığı yapıydı. Priene'deki bu yapı, antik kentte karar alma ve yönetim düzenini anlamak açısından önemlidir.",descEn:"The bouleuterion was the meeting place of the city council. It is important for understanding civic decision-making and administration in ancient Priene.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Priene_bouleuterion.jpg?width=1000",alt:"Priene Bouleuterion yapısı",source:"Görsel: Priene Bouleuterion."},
-  walls:{tr:"Kent Surları",en:"City Walls",descTr:"Priene'nin savunma sistemi, sarp araziye uyum sağlayan sur hatları ve kulelerden oluşuyordu. Surlar, kentin topografyayla kurduğu ilişkiyi ve savunma gereksinimlerini gösterir.",descEn:"Priene's defensive system included wall lines and towers adapted to the steep terrain, revealing how the city responded to its topography and security needs.",img:"https://api-dor.ncl.ac.uk/iiif/HZyS/full/900,/0/default.jpg",alt:"Priene'nin batı kent surlarının tarihî fotoğrafı",source:"Görsel kaynağı: Gertrude Bell Archive, Newcastle University."}
+  bouleuterion:{tr:"Bouleuterion",en:"Bouleuterion",descTr:"Bouleuterion, kent meclisinin toplandığı yapıydı. Priene'deki bu yapı, antik kentte karar alma ve yönetim düzenini anlamak açısından önemlidir.",descEn:"The bouleuterion was the meeting place of the city council, important for understanding civic decision-making.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Priene_bouleuterion.jpg?width=1000",alt:"Priene Bouleuterion yapısı",source:"Görsel: Priene Bouleuterion."},
+  walls:{tr:"Kent Surları",en:"City Walls",descTr:"Priene'nin savunma sistemi, sarp araziye uyum sağlayan sur hatları ve kulelerden oluşuyordu. Surlar, kentin topografyayla kurduğu ilişkiyi ve savunma gereksinimlerini gösterir.",descEn:"Priene's defensive system included wall lines and towers adapted to steep terrain, revealing how the city responded to its topography.",img:"https://api-dor.ncl.ac.uk/iiif/HZyS/full/900,/0/default.jpg",alt:"Priene'nin batı kent surlarının tarihî fotoğrafı",source:"Görsel kaynağı: Gertrude Bell Archive, Newcastle University."},
+  stadium:{tr:"Stadyum",en:"Stadium",descTr:"Stadyum, antik kentte atletik yarışmalar ve toplu etkinliklerle ilişkili alandı. Yerleşimin güney kesimindeki geniş alanlar içinde değerlendirilir.",descEn:"The stadium was associated with athletic contests and public events, in the southern part of the ancient settlement.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Priene_stadium.jpg?width=1000",alt:"Priene stadyum alanı",source:"Görsel: Priene stadyum alanı."},
+  acropolis:{tr:"Akropolis",en:"Acropolis",descTr:"Priene akropolisi, kentin kuzeyindeki yüksek ve savunmaya elverişli kayalık alanda yer alır. Kentin topografyasını ve savunma düzenini anlamak için önemli bir noktadır.",descEn:"Priene's acropolis occupies the high, defensible rocky ground north of the city and is key to understanding its topography and defenses.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Priene_acropolis.jpg?width=1000",alt:"Priene akropolisi ve çevresindeki yamaç",source:"Görsel: Priene akropolisi."}
  };
- let selected="athena";
- const title=document.getElementById("mapDetailTitle"),desc=document.getElementById("mapDetailText"),img=document.getElementById("mapDetailImage"),source=document.getElementById("mapDetailSource");
+ let selected="athena",zoom=1;
+ const title=document.getElementById("mapDetailTitle"),desc=document.getElementById("mapDetailText"),img=document.getElementById("mapDetailImage"),source=document.getElementById("mapDetailSource"),canvas=document.getElementById("prieneMapCanvas");
  function render(){
   const p=places[selected],en=document.body.classList.contains("english");
   title.textContent=en?p.en:p.tr;desc.textContent=en?p.descEn:p.descTr;img.src=p.img;img.alt=p.alt;source.textContent=p.source;
   document.querySelectorAll(".map-pin").forEach(b=>{const active=b.dataset.place===selected;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
+  document.querySelectorAll("[data-place-link]").forEach(b=>b.classList.toggle("active",b.dataset.placeLink===selected));
  }
- document.querySelectorAll(".map-pin").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.place;render();}));
+ function choose(place){if(!places[place])return;selected=place;render();}
+ document.querySelectorAll(".map-pin").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.place)));
+ document.querySelectorAll("[data-place-link]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.placeLink)));
+ function setZoom(v){zoom=Math.max(1,Math.min(2.4,v));canvas.style.transform="scale("+zoom+")";}
+ document.getElementById("mapZoomIn").addEventListener("click",()=>setZoom(zoom+.2));
+ document.getElementById("mapZoomOut").addEventListener("click",()=>setZoom(zoom-.2));
+ document.getElementById("mapZoomReset").addEventListener("click",()=>setZoom(1));
  window.renderPrieneMapLanguage=render;
  render();
 })();
