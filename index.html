@@ -13,8 +13,8 @@
 .support-note{font-size:.82rem;color:#68747d;margin:14px auto 0;max-width:650px}
 </style></head><body>
 <header><div class="school">SÖKE YAVUZ SELİM ANADOLU LİSESİ</div><h1>PRİENE ANTİK KENTİ</h1><p class="subtitle lang-tr">Geçmişten geleceğe uzanan kültürel miras yolculuğu</p><p class="subtitle lang-en">A journey through cultural heritage, from the past to the future</p></header>
-<nav><a href="#about">Priene</a><a href="#history"><span class="lang-tr">Tarihî Fotoğraflar</span><span class="lang-en">Historic Photos</span></a><a href="#school-events"><span class="lang-tr">Okulumuzun Etkinlikleri</span><span class="lang-en">Our School Activities</span></a><a href="#news"><span class="lang-tr">Haberler</span><span class="lang-en">News</span></a><a href="#architecture"><span class="lang-tr">Mimari</span><span class="lang-en">Architecture</span></a><a href="#video"><span class="lang-tr">Tanıtım Videosu</span><span class="lang-en">Video</span></a><a href="#works"><span class="lang-tr">Dijital Çalışmalar</span><span class="lang-en">Digital Works</span></a><button id="languageButton" type="button" onclick="toggleLanguage()">EN</button></nav>
-<section id="support" class="support-section">
+<nav><a href="#about">Priene</a><a href="#history"><span class="lang-tr">Tarihî Fotoğraflar</span><span class="lang-en">Historic Photos</span></a><a href="#school-events"><span class="lang-tr">Okulumuzun Etkinlikleri</span><span class="lang-en">Our School Activities</span></a><a href="#news"><span class="lang-tr">Haberler</span><span class="lang-en">News</span></a><a href="#architecture"><span class="lang-tr">Mimari</span><span class="lang-en">Architecture</span></a><a href="#video"><span class="lang-tr">Tanıtım Videosu</span><span class="lang-en">Video</span></a><a href="#works"><span class="lang-tr">Dijital Çalışmalar</span><span class="lang-en">Digital Works</span></a><a href="#support" id="supportNav" style="background:#9f3445;color:#fff;border-radius:22px;padding:7px 13px;font-weight:700">♥ <span class="lang-tr">Beğen</span><span class="lang-en">Like</span> <span id="supportNavCount">0</span></a><button id="languageButton" type="button" onclick="toggleLanguage()">EN</button></nav>
+<section id="support" class="support-section" style="display:block!important;visibility:visible!important;opacity:1!important;position:relative;z-index:2;margin:18px auto;padding:22px 16px;max-width:1100px;border-radius:14px">
   <h2 class="lang-tr">Priene Projesini Destekleyin</h2><h2 class="lang-en">Support the Priene Project</h2>
   <p class="lang-tr">Bu dijital kültürel miras çalışmasını beğendiyseniz destek olmak için butona dokunabilirsiniz.</p>
   <p class="lang-en">If you appreciate this digital cultural heritage project, tap the button to show your support.</p>
@@ -160,7 +160,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closePrieneGa
 (()=>{const button=document.getElementById('supportLike'),count=document.getElementById('supportCount');if(!button||!count)return;
 const key='priene_support_count_v1';
 const read=()=>{const n=Number(localStorage.getItem(key)||0);return Number.isFinite(n)&&n>=0?n:0;};
-const render=()=>{count.textContent=read().toLocaleString('tr-TR');};
+const render=()=>{const value=read().toLocaleString('tr-TR');count.textContent=value;const navCount=document.getElementById('supportNavCount');if(navCount)navCount.textContent=value;};
 button.addEventListener('click',()=>{try{localStorage.setItem(key,String(read()+1));render();button.setAttribute('aria-pressed','true');}catch(e){count.textContent='—';}});
 render();
 })();
