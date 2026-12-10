@@ -34,9 +34,9 @@
  function polygon(points,fill,stroke){ctx.beginPath();points.forEach((p,i)=>{const q=project(...p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}}
  function line(a,b,color,width){const p=project(...a),q=project(...b);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
  function draw(t){
-  const w=host.clientWidth,h=host.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+  const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight),dpr=Math.min(window.devicePixelRatio||1,2);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
-  ctx.setTransform(dpr,0,0,dpr,0,0);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
   const cw=w,ch=h;ctx.clearRect(0,0,cw,ch);
   const grad=ctx.createLinearGradient(0,0,0,ch);grad.addColorStop(0,'#dce7e8');grad.addColorStop(1,'#e9dfcc');ctx.fillStyle=grad;ctx.fillRect(0,0,cw,ch);
   const ground=[[-32,0,-32],[32,0,-32],[32,0,32],[-32,0,32]];polygon(ground,'#c9c0ae');
