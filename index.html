@@ -1,98 +1,18 @@
 <!doctype html>
-<html lang="tr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Söke Yavuz Selim Anadolu Lisesi tarafından hazırlanan Priene Antik Kenti dijital kültürel miras tanıtım projesi.">
-  <title>Priene Antik Kenti | Söke Yavuz Selim Anadolu Lisesi</title>
-  <style>
-    :root{--navy:#14283d;--gold:#c89d58;--paper:#f5f1e8;--ink:#263442;--muted:#64717b}
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
-    header{background:linear-gradient(135deg,rgba(12,30,47,.94),rgba(30,53,68,.83)),url('priene-kapak.jpg') center/cover;color:white;padding:68px 20px 76px;text-align:center}
-    .school{font-size:.9rem;letter-spacing:.13em;font-weight:700;color:#f0d5a8}
-    h1{font-family:Georgia,serif;font-size:clamp(2.3rem,7vw,4.6rem);margin:16px 0 8px;letter-spacing:.04em}
-    .subtitle{font-size:1.12rem;margin:0 auto;max-width:720px;color:#f5e9d7}
-    nav{position:sticky;top:0;z-index:5;background:#102438;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px}
-    nav a,nav button{color:#fff;text-decoration:none;background:transparent;border:0;font-size:.95rem;padding:8px 12px;cursor:pointer}
-    nav a:hover,nav button:hover{color:#f0c987}
-    main{max-width:1050px;margin:auto;padding:30px 20px 60px}
-    section{background:#fff;border-radius:16px;padding:26px;margin:22px 0;box-shadow:0 8px 28px rgba(26,39,50,.07)}
-    h2{font-family:Georgia,serif;color:var(--navy);font-size:1.8rem;margin:0 0 12px}
-    .lead{font-size:1.08rem}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-    .tile{background:#f7f4ed;border-left:4px solid var(--gold);padding:18px;border-radius:10px}
-    .tile h3{margin:0 0 7px;color:var(--navy)}
-    .video{width:100%;max-height:560px;background:#101820;border-radius:12px}
-    .note{font-size:.9rem;color:var(--muted)}
-    footer{text-align:center;background:var(--navy);color:#e9e2d7;padding:28px 16px}
-    .lang-en{display:none}
-    body.english .lang-tr{display:none}
-    body.english .lang-en{display:block}
-    @media(max-width:600px){header{padding:48px 16px 56px}section{padding:20px;margin:16px 0}nav{gap:2px}nav a,nav button{padding:7px;font-size:.86rem}}
-  </style>
-</head>
-<body>
-<header>
-  <div class="school">SÖKE YAVUZ SELİM ANADOLU LİSESİ</div>
-  <h1>PRİENE ANTİK KENTİ</h1>
-  <p class="subtitle lang-tr">Dijital Kültürel Miras Tanıtım Projesi</p>
-  <p class="subtitle lang-en">Digital Cultural Heritage Presentation Project</p>
-</header>
-<nav>
-  <a href="#about"><span class="lang-tr">Priene Hakkında</span><span class="lang-en">About Priene</span></a>
-  <a href="#architecture"><span class="lang-tr">Mimari</span><span class="lang-en">Architecture</span></a>
-  <a href="#video"><span class="lang-tr">Tanıtım Videosu</span><span class="lang-en">Presentation Video</span></a>
-  <a href="#works"><span class="lang-tr">Dijital Çalışmalar</span><span class="lang-en">Digital Works</span></a>
-  <button type="button" id="languageButton" onclick="toggleLanguage()">EN</button>
-</nav>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Söke Yavuz Selim Anadolu Lisesi Priene Antik Kenti dijital kültürel miras tanıtımı"><title>Priene Antik Kenti | Söke Yavuz Selim Anadolu Lisesi</title>
+<style>
+:root{--navy:#14283d;--gold:#c89d58;--paper:#f5f1e8;--ink:#263442}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.65 Arial,sans-serif;background:var(--paper);color:var(--ink)}header{background:linear-gradient(135deg,#102438ed,#263f50d9),url('priene-kapak.jpg') center/cover;color:white;padding:70px 20px;text-align:center}.school{color:#f0d5a8;letter-spacing:.13em;font-size:.85rem;font-weight:bold}h1{font:clamp(42px,8vw,76px) Georgia,serif;margin:14px 0}.subtitle{font-size:1.15rem;color:#f5e9d7}nav{position:sticky;top:0;z-index:5;background:#102438;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px}nav a,nav button{color:#fff;text-decoration:none;background:none;border:0;font-size:.94rem;padding:8px 12px;cursor:pointer}nav a:hover,nav button:hover{color:#f0c987}main{max-width:1080px;margin:auto;padding:28px 18px 55px}section{background:#fff;border-radius:16px;padding:28px;margin:20px 0;box-shadow:0 8px 28px #1a27320d}h2{font:30px Georgia,serif;color:var(--navy);margin:0 0 14px}.lead{font-size:1.08rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.tile{background:#f7f4ed;border-left:4px solid var(--gold);padding:18px;border-radius:10px}.tile h3{margin:0 0 7px;color:var(--navy)}.video{width:100%;max-height:560px;background:#101820;border-radius:12px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.btn{display:inline-block;padding:12px 18px;background:var(--navy);color:white;text-decoration:none;border-radius:8px;font-weight:bold}.btn.gold{background:#a77b3e}.model{background:linear-gradient(145deg,#e9e3d7,#f8f5ed);border-radius:12px;padding:10px}.model svg{width:100%;height:auto;display:block}.note{font-size:.9rem;color:#64717b}.lang-en{display:none}body.english .lang-tr{display:none}body.english .lang-en{display:block}footer{text-align:center;background:var(--navy);color:#e9e2d7;padding:28px 16px}@media(max-width:600px){header{padding:48px 16px}section{padding:20px;margin:15px 0}nav{gap:2px}nav a,nav button{padding:7px;font-size:.84rem}}
+</style></head><body>
+<header><div class="school">SÖKE YAVUZ SELİM ANADOLU LİSESİ</div><h1>PRİENE ANTİK KENTİ</h1><p class="subtitle lang-tr">Geçmişten geleceğe uzanan kültürel miras yolculuğu</p><p class="subtitle lang-en">A journey through cultural heritage, from the past to the future</p></header>
+<nav><a href="#about">Priene</a><a href="#architecture"><span class="lang-tr">Mimari</span><span class="lang-en">Architecture</span></a><a href="#video"><span class="lang-tr">Tanıtım Videosu</span><span class="lang-en">Video</span></a><a href="#works"><span class="lang-tr">Dijital Çalışmalar</span><span class="lang-en">Digital Works</span></a><button id="languageButton" type="button" onclick="toggleLanguage()">EN</button></nav>
 <main>
-  <section id="about">
-    <h2 class="lang-tr">Priene Antik Kenti</h2><h2 class="lang-en">The Ancient City of Priene</h2>
-    <p class="lead lang-tr">Priene, Aydın’ın Söke ilçesi yakınlarında, Mykale (Samsun) Dağı’nın güney eteklerinde yer alan önemli bir antik İyonya kentidir. Düzenli kent planı, anıtsal yapıları ve Athena Tapınağı ile antik çağ şehircilik tarihinin dikkat çekici örneklerinden biridir.</p>
-    <p class="lead lang-en">Priene is an important ancient Ionian city near Söke in Aydın, Türkiye, on the southern slopes of Mount Mycale. Its planned urban layout, monumental buildings and Temple of Athena make it a notable example of ancient urban design.</p>
-    <p class="lang-tr">Kent, bulunduğu coğrafyayla bütünleşen yerleşimi ve günümüze ulaşan kalıntıları sayesinde geçmişin sosyal, kültürel ve mimari yaşamına ışık tutar.</p>
-    <p class="lang-en">Its setting and surviving remains offer valuable insight into the social, cultural and architectural life of the ancient world.</p>
-  </section>
-  <section id="architecture">
-    <h2 class="lang-tr">Kent Dokusu ve Mimari</h2><h2 class="lang-en">Urban Layout and Architecture</h2>
-    <div class="grid">
-      <div class="tile"><h3 class="lang-tr">Izgara Plan</h3><h3 class="lang-en">Grid Plan</h3><p class="lang-tr">Sokakların birbirini dik kesen düzeni, Priene’yi antik kent planlamasının önemli örneklerinden biri yapar.</p><p class="lang-en">The intersecting street layout makes Priene an important example of ancient town planning.</p></div>
-      <div class="tile"><h3 class="lang-tr">Athena Tapınağı</h3><h3 class="lang-en">Temple of Athena</h3><p class="lang-tr">Kentin en tanınmış anıtsal yapılarından biri olan tapınak, Athena’ya adanmıştır.</p><p class="lang-en">Dedicated to Athena, the temple is one of the city's best-known monumental structures.</p></div>
-      <div class="tile"><h3 class="lang-tr">Kamusal Yapılar</h3><h3 class="lang-en">Public Buildings</h3><p class="lang-tr">Tiyatro, agora ve bouleuterion kalıntıları kentin kamusal yaşamını anlamamıza yardımcı olur.</p><p class="lang-en">The remains of the theatre, agora and bouleuterion help us understand civic life in the city.</p></div>
-    </div>
-  </section>
-  <section id="video">
-    <h2 class="lang-tr">Priene Tanıtım Videosu</h2><h2 class="lang-en">Discover Priene</h2>
-    <video class="video" controls preload="metadata" poster="priene-kapak.jpg">
-      <source src="Priene_Tanitim_Videosu_Muzikli.mp4" type="video/mp4">
-      Tarayıcınız video oynatmayı desteklemiyor.
-    </video>
-    <p class="note lang-tr">Video dosyasının web sayfasıyla aynı klasörde bulunması gerekir.</p>
-    <p class="note lang-en">The video file must be placed in the same folder as this webpage.</p>
-  </section>
-  <section id="works">
-    <h2 class="lang-tr">Dijital Çalışmalar</h2><h2 class="lang-en">Digital Works</h2>
-    <div class="grid">
-      <div class="tile"><h3 class="lang-tr">3B Dijital Model</h3><h3 class="lang-en">3D Digital Model</h3><p class="lang-tr">Priene’nin tarihî ve mimari dokusunu tanıtmaya yönelik üç boyutlu görselleştirme çalışması.</p><p class="lang-en">A three-dimensional visualization created to introduce Priene's historical and architectural character.</p></div>
-      <div class="tile"><h3 class="lang-tr">Türkçe–İngilizce Broşür</h3><h3 class="lang-en">Turkish–English Brochure</h3><p class="lang-tr">Antik kentin temel özelliklerini iki dilde tanıtan bilgilendirici broşür.</p><p class="lang-en">An informative bilingual brochure presenting the ancient city's key features.</p></div>
-      <div class="tile"><h3 class="lang-tr">Tanıtım Videosu</h3><h3 class="lang-en">Presentation Video</h3><p class="lang-tr">Priene’nin kültürel mirasını geniş kitlelere ulaştırmak amacıyla hazırlanan video.</p><p class="lang-en">A video designed to introduce Priene's cultural heritage to a wider audience.</p></div>
-    </div>
-    <p class="note lang-tr">Not: 3B görselleştirme tanıtım ve eğitim amacı taşır; bilimsel ölçekte doğrulanmış arkeolojik rekonstrüksiyon niteliğinde değildir.</p>
-    <p class="note lang-en">Note: The 3D visualization is intended for educational and promotional use; it is not a scientifically verified archaeological reconstruction.</p>
-  </section>
-</main>
-<footer>
-  <strong>SÖKE YAVUZ SELİM ANADOLU LİSESİ</strong><br>
-  <span class="lang-tr">Priene Antik Kenti Dijital Kültürel Miras Tanıtım Projesi</span>
-  <span class="lang-en">Priene Digital Cultural Heritage Presentation Project</span>
-</footer>
-<script>
-  function toggleLanguage(){
-    const english=document.body.classList.toggle('english');
-    document.documentElement.lang=english?'en':'tr';
-    document.getElementById('languageButton').textContent=english?'TR':'EN';
-  }
-</script>
-</body>
-</html>
+<section id="about"><h2 class="lang-tr">Priene Antik Kenti</h2><h2 class="lang-en">The Ancient City of Priene</h2><p class="lead lang-tr">Priene, Aydın'ın Söke ilçesine bağlı Güllübahçe yakınlarında, Mykale (Samsun) Dağı'nın güney eteklerinde yer alan önemli bir antik İyonya kentidir. Düzenli kent planı, teraslı yerleşimi ve anıtsal yapılarıyla antik çağ şehircilik tarihinin dikkat çekici örneklerinden biridir.</p><p class="lead lang-en">Priene is an important ancient Ionian city near Güllübahçe in Söke, Aydın, on the southern slopes of Mount Mycale. Its planned urban layout, terraced settlement and monumental buildings make it a remarkable example of ancient urban design.</p><p class="lang-tr">Büyük Menderes'in taşıdığı alüvyonlar kıyı çizgisini zamanla değiştirmiş; antik dönemde denizle ilişkili olan kent günümüzde kıyıdan içeride kalmıştır.</p><p class="lang-en">Sediments carried by the Büyük Menderes River gradually changed the coastline. Once connected to the sea in antiquity, the city now lies inland.</p></section>
+<section id="architecture"><h2 class="lang-tr">Kent Dokusu ve Mimari</h2><h2 class="lang-en">Urban Layout and Architecture</h2><div class="grid"><div class="tile"><h3 class="lang-tr">Izgara Plan</h3><h3 class="lang-en">Grid Plan</h3><p class="lang-tr">Birbirini dik kesen sokaklar, Priene'yi antik kent planlamasının önemli örneklerinden biri yapar.</p><p class="lang-en">Intersecting streets make Priene an important example of ancient town planning.</p></div><div class="tile"><h3 class="lang-tr">Athena Tapınağı</h3><h3 class="lang-en">Temple of Athena</h3><p class="lang-tr">Athena Polias'a adanmış tapınak, kentin en tanınmış anıtsal yapılarındandır.</p><p class="lang-en">Dedicated to Athena Polias, the temple is one of the city's best-known monuments.</p></div><div class="tile"><h3 class="lang-tr">Kamusal Yapılar</h3><h3 class="lang-en">Public Buildings</h3><p class="lang-tr">Tiyatro, agora ve Bouleuterion kalıntıları kentin kamusal yaşamına ışık tutar.</p><p class="lang-en">The theatre, agora and Bouleuterion reveal the civic life of the ancient city.</p></div></div></section>
+<section id="video"><h2 class="lang-tr">Priene Tanıtım Videosu</h2><h2 class="lang-en">Discover Priene</h2><video class="video" controls preload="metadata" poster="priene-kapak.jpg"><source src="Priene_Tanitim_Videosu_Muzikli.mp4" type="video/mp4">Tarayıcınız video oynatmayı desteklemiyor.</video></section>
+<section id="works"><h2 class="lang-tr">Dijital Çalışmalar</h2><h2 class="lang-en">Digital Works</h2><div class="grid">
+<div class="tile"><h3 class="lang-tr">3B Dijital Görselleştirme</h3><h3 class="lang-en">3D Digital Visualization</h3><div class="model"><svg viewBox="0 0 620 330" role="img" aria-label="Priene antik kentini temsilen stilize üç boyutlu tapınak çizimi"><defs><linearGradient id="roof" x1="0" x2="1"><stop stop-color="#c89d58"/><stop offset="1" stop-color="#8b6539"/></linearGradient><linearGradient id="stone" x1="0" x2="1"><stop stop-color="#eee0c5"/><stop offset="1" stop-color="#b9a17b"/></linearGradient></defs><path d="M55 270 L310 310 L570 260 L320 220Z" fill="#d5c7ac"/><path d="M100 230 L320 270 L520 225 L300 188Z" fill="#b99b6b"/><path d="M145 180 L320 210 L475 178 L300 148Z" fill="url(#stone)" stroke="#8b7658" stroke-width="2"/><path d="M135 155 L310 185 L485 150 L310 120Z" fill="url(#roof)" stroke="#795a34" stroke-width="2"/><path d="M135 155 L135 169 L310 199 L485 164 L485 150 L310 185Z" fill="#9d7747"/><g fill="#e8dcc5" stroke="#9a8668" stroke-width="2"><path d="M165 166 L181 169 L181 241 L165 238Z"/><path d="M205 173 L221 176 L221 248 L205 245Z"/><path d="M245 180 L261 183 L261 255 L245 252Z"/><path d="M285 187 L301 190 L301 262 L285 259Z"/><path d="M325 187 L341 184 L341 256 L325 259Z"/><path d="M365 180 L381 177 L381 249 L365 252Z"/><path d="M405 172 L421 169 L421 241 L405 244Z"/><path d="M445 164 L461 161 L461 233 L445 236Z"/></g><path d="M153 239 L477 234 L477 248 L153 253Z" fill="#9d8664"/><path d="M120 260 L490 252 L520 265 L145 279Z" fill="#b69c73"/><g fill="#73816d"><circle cx="95" cy="208" r="19"/><circle cx="535" cy="198" r="25"/><circle cx="75" cy="233" r="13"/><circle cx="557" cy="230" r="17"/></g></svg></div><p class="note lang-tr">Priene'nin mimari karakterini anlatmak için hazırlanmış temsili üç boyutlu çizim.</p><p class="note lang-en">An illustrative 3D-style rendering created to communicate Priene's architectural character.</p></div>
+<div class="tile"><h3 class="lang-tr">Türkçe–İngilizce Broşür</h3><h3 class="lang-en">Turkish–English Brochure</h3><p class="lang-tr">Priene'nin tarihî ve kültürel değerlerini iki dilde tanıtan broşürü açabilirsiniz.</p><p class="lang-en">Open the bilingual brochure introducing Priene's historical and cultural heritage.</p><div class="actions"><a class="btn gold" href="priene-brosur.html" target="_blank" rel="noopener"><span class="lang-tr">Broşürü Aç</span><span class="lang-en">Open Brochure</span></a></div></div>
+<div class="tile"><h3 class="lang-tr">Tanıtım Videosu</h3><h3 class="lang-en">Presentation Video</h3><p class="lang-tr">Priene'nin kültürel mirasını tanıtan müzikli video.</p><p class="lang-en">A musical presentation introducing Priene's cultural heritage.</p><a class="btn" href="#video"><span class="lang-tr">Videoya Git</span><span class="lang-en">Watch Video</span></a></div>
+</div><p class="note lang-tr">Not: Üç boyutlu çizim temsili ve eğitim amaçlıdır; arkeolojik ölçüm verilerine dayalı bilimsel rekonstrüksiyon değildir.</p><p class="note lang-en">Note: The 3D-style illustration is for educational and promotional purposes; it is not a scientifically verified archaeological reconstruction.</p></section>
+</main><footer><strong>SÖKE YAVUZ SELİM ANADOLU LİSESİ</strong><br><span class="lang-tr">Priene Antik Kenti Dijital Kültürel Miras Tanıtım Projesi</span><span class="lang-en">Priene Digital Cultural Heritage Presentation Project</span></footer>
+<script>function toggleLanguage(){const en=document.body.classList.toggle('english');document.documentElement.lang=en?'en':'tr';document.getElementById('languageButton').textContent=en?'TR':'EN';}</script></body></html>
