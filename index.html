@@ -146,7 +146,7 @@ window.closePrieneGallery=function(){document.getElementById('prieneGallery').cl
 document.addEventListener('click',function(e){const card=e.target.closest('[data-gallery]');if(card){e.preventDefault();window.openPrieneGallery(card.dataset.gallery);return;}if(e.target.id==='prieneGallery')window.closePrieneGallery();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closePrieneGallery();});</script><footer><strong>SÖKE FEN LİSESİ</strong><br><span class="lang-tr">Priene Antik Kenti Dijital Kültürel Miras Tanıtım Projesi</span><span class="lang-en">Priene Digital Cultural Heritage Presentation Project</span></footer>
 
-<script>function toggleLanguage(){const en=document.body.classList.toggle('english');document.documentElement.lang=en?'en':'tr';document.getElementById('languageButton').textContent=en?'TR':'EN';}</script><script>
+<script>function toggleLanguage(){const en=document.body.classList.toggle('english');document.documentElement.lang=en?'en':'tr';document.getElementById('languageButton').textContent=en?'TR':'EN';if(window.renderPrieneMapLanguage)window.renderPrieneMapLanguage();}</script><script>
 (()=>{
  const host=document.getElementById('priene3d'); if(!host)return;
  const canvas=document.createElement('canvas');canvas.setAttribute('aria-label','Etkileşimli üç boyutlu Athena Tapınağı modeli');host.appendChild(canvas);
