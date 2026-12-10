@@ -195,11 +195,10 @@ a,button{touch-action:manipulation}
 
 <div class="material-module" id="audio-guide">
 <h3>🎧 <span class="lang-tr">Priene Sesli Rehberi</span><span class="lang-en">Priene Audio Guide</span></h3>
-<p class="lang-tr">Aşağıdaki durağı seçin ve tarayıcınızın seslendirme özelliğiyle anlatımı dinleyin. Ses, cihazınızın mevcut dil ve ses ayarlarına bağlıdır.</p><p class="lang-en">Choose a stop and listen using your browser's built-in speech feature. Voice availability depends on your device settings.</p>
+<p class="lang-tr">Priene'nin tarihini ve önemli yapılarını anlatan metinler burada yer alır. Yapay tınlayan otomatik seslendirmeyi kaldırdık; doğal insan sesiyle hazırlanmış kayıtlar eklendiğinde bu alandan dinlenebilecek.</p><p class="lang-en">Read about Priene's history and important monuments here. Synthetic text-to-speech has been removed; natural human-voice recordings will be playable here once added.</p>
 <div class="material-controls"><button class="tour-stop active" type="button" data-audio="intro">Priene</button><button class="tour-stop" type="button" data-audio="athena">Athena Tapınağı</button><button class="tour-stop" type="button" data-audio="theatre">Antik Tiyatro</button><button class="tour-stop" type="button" data-audio="agora">Agora</button></div>
 <div class="material-status" id="audioText" aria-live="polite">Priene, antik İyonya dünyasının önemli kentlerinden biridir. Düzenli sokak ağı, teraslı yerleşimi ve kamusal yapılarıyla antik kent planlamasını anlamak için değerli bir örnektir.</div>
-<div class="material-controls"><button class="primary" type="button" id="audioPlay"><span class="lang-tr">▶ Dinle</span><span class="lang-en">▶ Listen</span></button><button type="button" id="audioStop"><span class="lang-tr">Durdur</span><span class="lang-en">Stop</span></button></div>
-<p class="note lang-tr">Not: Bu sürüm cihazın metin okuma özelliğini kullanır; çevrimdışı ses dosyası değildir.</p><p class="note lang-en">Note: This version uses your device's text-to-speech engine; it is not a prerecorded audio file.</p>
+<p class="note lang-tr">Ses kayıtları henüz eklenmedi. İnsan sesi kayıtları hazır olduğunda her durağa ayrı ses dosyası bağlanacak.</p><p class="note lang-en">Audio files have not yet been added. A separate human-voice recording will be linked to each stop when available.</p>
 </div>
 
 <div class="material-module" id="priene-quiz">
@@ -224,10 +223,12 @@ a,button{touch-action:manipulation}
 
 <div class="material-module" id="virtual-tour">
 <h3>⌖ <span class="lang-tr">Priene Sanal Gezi</span><span class="lang-en">Virtual Visit to Priene</span></h3>
-<p class="lang-tr">Durakları seçerek görseller ve kısa açıklamalar eşliğinde rehberli bir gezi yapın.</p><p class="lang-en">Choose a stop for a guided visit with images and short descriptions.</p>
-<div class="material-controls"><button class="tour-stop active" type="button" data-stop="0">1 · Athena Tapınağı</button><button class="tour-stop" type="button" data-stop="1">2 · Antik Tiyatro</button><button class="tour-stop" type="button" data-stop="2">3 · Kent planı</button></div>
-<div class="tour-view"><img id="tourImage" loading="lazy" decoding="async" src="https://rotarih.com.tr/g/priene/c032-800.webp" alt="Priene Athena Tapınağı"><p id="tourDescription" aria-live="polite">Athena Tapınağı: Priene'nin en tanınmış anıtsal yapılarından biri.</p></div>
-<p class="note lang-tr">Bu sürüm görsellerle rehberli sanal gezidir. Gerçek 360° panoramik dolaşım için sahadan 360° fotoğraf veya video eklenmesi gerekir.</p><p class="note lang-en">This version is an image-based guided visit. True 360° navigation requires 360° photographs or video captured on site.</p>
+<p class="lang-tr">Priene'nin kalıntılarını 360° çekimle keşfedin. Görüntüyü parmağınızla veya farenizle çevirin; tam ekran düğmesiyle daha geniş izleyin. Mobil cihazlarda hareket sensörü desteği oynatıcıya ve cihaz ayarlarına bağlıdır.</p><p class="lang-en">Explore Priene's ruins in a 360° recording. Drag with your finger or mouse, or use fullscreen for a wider view. Mobile motion-sensor support depends on the player and device settings.</p>
+<div class="tour-view" style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#172b3a">
+<iframe src="https://www.youtube-nocookie.com/embed/EN_IwoDDt98?rel=0&amp;playsinline=1" title="Priene Antik Kenti 360 derece sanal gezi" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="note lang-tr">360° video: Juan Camilo Vergara - History, “Descubre las fabulosas ruinas de Priene”, 2022. Video üçüncü taraf içeriktir; oynatma ve 360° kontrolleri YouTube tarafından sağlanır.</p><p class="note lang-en">360° video: Juan Camilo Vergara - History, “Discover the fabulous ruins of Priene”, 2022. This is third-party content; playback and 360° controls are provided by YouTube.</p>
+<a href="https://www.youtube.com/watch?v=EN_IwoDDt98" target="_blank" rel="noopener">360° videonun asıl kaynağını aç / Open original 360° video</a>
 </div>
 
 <div class="material-module" id="temple-anatomy">
@@ -466,9 +467,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closePrieneGa
  let audioKey='intro';
  const audioText=document.getElementById('audioText');
  function setAudio(){audioText.textContent=speakData[audioKey][en()?'en':'tr'];document.querySelectorAll('[data-audio]').forEach(b=>b.classList.toggle('active',b.dataset.audio===audioKey));}
- document.querySelectorAll('[data-audio]').forEach(b=>b.addEventListener('click',()=>{audioKey=b.dataset.audio;setAudio();if('speechSynthesis'in window) speechSynthesis.cancel();}));
- document.getElementById('audioPlay').addEventListener('click',()=>{if(!('speechSynthesis'in window)){audioText.textContent=en()?'Speech is not supported in this browser.':'Bu tarayıcı seslendirmeyi desteklemiyor.';return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(speakData[audioKey][en()?'en':'tr']);u.lang=en()?'en-US':'tr-TR';speechSynthesis.speak(u);});
- document.getElementById('audioStop').addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();});
+ document.querySelectorAll('[data-audio]').forEach(b=>b.addEventListener('click',()=>{audioKey=b.dataset.audio;setAudio();}));
  const questions=[
  {q:'Priene hangi antik bölgenin önemli kentlerinden biridir?',o:['İyonya','Likya','Kapadokya','Frigya'],a:0,e:'Priene, antik İyonya kentlerinden biridir.'},
  {q:'Priene günümüzde hangi il sınırları içindedir?',o:['İzmir','Aydın','Muğla','Manisa'],a:1,e:'Priene, Aydın ilinin Söke ilçesi yakınındadır.'},
@@ -496,13 +495,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closePrieneGa
  ];
  const td=document.getElementById('timelineDetail');
  document.querySelectorAll('[data-time]').forEach(b=>b.addEventListener('click',()=>{const d=timeline[Number(b.dataset.time)];document.querySelectorAll('[data-time]').forEach(x=>x.classList.toggle('active',x===b));td.replaceChildren();const h=document.createElement('strong');h.textContent=d[0];const p=document.createElement('p');p.textContent=d[1];td.append(h,p);}));
- const stops=[
- {src:'https://rotarih.com.tr/g/priene/c032-800.webp',alt:'Priene Athena Tapınağı sütunları',tr:'Athena Tapınağı: Priene’nin en tanınmış anıtsal yapılarından biri. İyon düzenindeki sütunlar kutsal alanın mimari karakterini yansıtır.',en:'Temple of Athena: one of Priene’s best-known monuments. Its Ionic columns express the architectural character of the sanctuary.'},
- {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Theater_of_Priene.jpg?width=1000',alt:'Priene antik tiyatrosu',tr:'Antik Tiyatro: Yamacın eğiminden yararlanan oturma düzeni, antik dönemin gösteri ve toplumsal yaşamına ışık tutar.',en:'Ancient Theatre: its seating arrangement follows the slope and offers insight into performances and social life in antiquity.'},
- {src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Plan_of_Priene%2C_in_Griechische_Stadeanlagen_Wellcome_M0009550.jpg/960px-Plan_of_Priene%2C_in_Griechische_Stadeanlagen_Wellcome_M0009550.jpg',alt:'Priene antik kentinin tarihî kent planı',tr:'Kent Planı: Düzenli sokak ağı ve yapı adaları, Priene’nin planlı kent dokusunu gösterir.',en:'City Plan: the regular street network and blocks reveal Priene’s planned urban layout.'}
- ];
- const tourImg=document.getElementById('tourImage'),tourDesc=document.getElementById('tourDescription');
- document.querySelectorAll('[data-stop]').forEach(b=>b.addEventListener('click',()=>{const p=stops[Number(b.dataset.stop)];tourImg.src=p.src;tourImg.alt=p.alt;tourDesc.textContent=en()?p.en:p.tr;document.querySelectorAll('[data-stop]').forEach(x=>x.classList.toggle('active',x===b));}));
+ // Sanal gezi gerçek 360° video oynatıcısını kullanır; eski görsel-slideshow kodu kaldırıldı.
  const anatomy={
  pediment:['Alınlık','Çatının kısa kenarında, iki eğimli çatı çizgisi arasında kalan üçgen cephe bölümüdür.'],
  roof:['Çatı ve saçak','Çatı yapıyı yağmur ve güneşten korur; saçak, çatının dışa taşan alt kenarıdır.'],
@@ -515,7 +508,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closePrieneGa
  document.querySelectorAll('[data-part]').forEach(b=>b.addEventListener('click',()=>{const p=anatomy[b.dataset.part];ad.replaceChildren();const h=document.createElement('h4');h.textContent=p[0];const t=document.createElement('p');t.textContent=p[1];ad.append(h,t);document.querySelectorAll('[data-part]').forEach(x=>x.classList.toggle('active',x===b));}));
  let mission=0;const missionScore=document.getElementById('missionScore');
  document.querySelectorAll('.mission-complete').forEach(b=>b.addEventListener('click',()=>{if(b.disabled)return;b.disabled=true;b.textContent=en()?'Completed':'Tamamlandı';b.closest('.mission-item').classList.add('done');mission+=20;missionScore.textContent=mission+' / 100 '+(en()?'points':'puan');}));
- window.renderPrieneMaterialsLanguage=()=>{setAudio();const activeTour=document.querySelector('[data-stop].active');if(activeTour){const p=stops[Number(activeTour.dataset.stop)];tourDesc.textContent=en()?p.en:p.tr;}};
+ window.renderPrieneMaterialsLanguage=()=>{setAudio();};
  setAudio();
 })();
 </script>
