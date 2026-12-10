@@ -18,13 +18,19 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script>function toggleLanguage(){const en=document.body.classList.toggle('english');document.documentElement.lang=en?'en':'tr';document.getElementById('languageButton').textContent=en?'TR':'EN';}</script><script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 const host=document.getElementById('priene3d');
 if(host){
  const scene=new THREE.Scene(); scene.background=new THREE.Color(0xe7e7df);
  const camera=new THREE.PerspectiveCamera(38,1,0.1,300); camera.position.set(29,23,35);
  const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.outputColorSpace=THREE.SRGBColorSpace; host.appendChild(renderer.domElement);
- const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.autoRotate=true; controls.autoRotateSpeed=.7; controls.target.set(0,3,0); controls.maxPolarAngle=Math.PI*.49; controls.minDistance=18; controls.maxDistance=85;
+ const controls={target:new THREE.Vector3(0,3,0),autoRotate:true,autoRotateSpeed:.007,theta:.69,phi:1.12,radius:50,drag:false,lastX:0,lastY:0,
+ update(){if(this.autoRotate&&!this.drag)this.theta+=this.autoRotateSpeed;this.phi=Math.max(.12,Math.min(Math.PI*.49,this.phi));this.radius=Math.max(18,Math.min(85,this.radius));camera.position.set(this.target.x+this.radius*Math.sin(this.phi)*Math.sin(this.theta),this.target.y+this.radius*Math.cos(this.phi),this.target.z+this.radius*Math.sin(this.phi)*Math.cos(this.theta));camera.lookAt(this.target);}};
+ renderer.domElement.style.touchAction='none';
+ renderer.domElement.addEventListener('pointerdown',e=>{controls.drag=true;controls.lastX=e.clientX;controls.lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId);});
+ renderer.domElement.addEventListener('pointermove',e=>{if(!controls.drag)return;const dx=e.clientX-controls.lastX,dy=e.clientY-controls.lastY;controls.lastX=e.clientX;controls.lastY=e.clientY;controls.theta-=dx*.008;controls.phi-=dy*.008;controls.update();});
+ const stopDrag=()=>{controls.drag=false;};renderer.domElement.addEventListener('pointerup',stopDrag);renderer.domElement.addEventListener('pointercancel',stopDrag);
+ renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();controls.radius*=e.deltaY>0?1.08:.92;controls.update();},{passive:false});
+ controls.update();
  scene.add(new THREE.HemisphereLight(0xffffff,0x8d806c,2));
  const sun=new THREE.DirectionalLight(0xfff1d6,2.3); sun.position.set(-18,30,20); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); scene.add(sun);
  const stone=new THREE.MeshStandardMaterial({color:0xd8c8a9,roughness:.88}), edge=new THREE.MeshStandardMaterial({color:0xb6a181,roughness:.9}), roofMat=new THREE.MeshStandardMaterial({color:0x9d815b,roughness:.85});
@@ -55,7 +61,7 @@ if(host){
  const ground=new THREE.Mesh(new THREE.PlaneGeometry(160,160),new THREE.MeshStandardMaterial({color:0xc9c3b4,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.05;ground.receiveShadow=true;scene.add(ground);
  function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  new ResizeObserver(resize).observe(host);resize();
- document.getElementById('modelReset').addEventListener('click',()=>{camera.position.set(29,23,35);controls.target.set(0,3,0);controls.update();});
+ document.getElementById('modelReset').addEventListener('click',()=>{controls.target.set(0,3,0);controls.theta=.69;controls.phi=1.12;controls.radius=50;controls.update();});
  const rotateButton=document.getElementById('modelRotate');rotateButton.addEventListener('click',()=>{controls.autoRotate=!controls.autoRotate;rotateButton.textContent='Otomatik Döndür: '+(controls.autoRotate?'Açık':'Kapalı');});
  function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}animate();
 }
