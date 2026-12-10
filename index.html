@@ -158,57 +158,52 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closePrieneGa
 
 <script>
 (()=> {
-  const namespace='prieneokulprojesi.github.io';
-  const likeKey='priene-project-likes';
-  const viewKey='priene-project-visits';
+  const namespace='priene-okul-projesi-soke-fen-lisesi-2026';
   const button=document.getElementById('supportLike');
   const count=document.getElementById('supportCount');
   const navCount=document.getElementById('supportNavCount');
   const visitCount=document.getElementById('visitorCount');
   const fmt=n=>Number(n||0).toLocaleString('tr-TR');
-  let callbackId=0;
-  function counterRequest(action,key,readOnly=false){
-    return new Promise((resolve,reject)=>{
-      const callbackName='prieneCounterCallback'+(++callbackId);
-      const script=document.createElement('script');
-      const timeout=setTimeout(()=>{cleanup();reject(new Error('Sayaç yanıt vermedi.'));},12000);
-      function cleanup(){clearTimeout(timeout);delete window[callbackName];script.remove();}
-      window[callbackName]=data=>{
-        cleanup();
-        if(!data||typeof data.value==='undefined'){reject(new Error('Geçersiz sayaç yanıtı.'));return;}
-        resolve(Number(data.value));
-      };
-      const params=readOnly?'?readOnly=true&callback='+callbackName:'?callback='+callbackName;
-      script.onerror=()=>{cleanup();reject(new Error('Sayaç hizmetine ulaşılamadı.'));};
-      script.src='https://counterapi.com/api/'+encodeURIComponent(namespace)+'/'+action+'/'+encodeURIComponent(key)+params;
-      document.head.appendChild(script);
-    });
+  const api='https://abacus.jasoncameron.dev';
+  const getCount=async key=>{
+    const response=await fetch(api+'/get/'+namespace+'/'+key,{cache:'no-store'});
+    if(!response.ok) throw new Error('Sayaç okunamadı');
+    const data=await response.json();
+    return Number(data.value||0);
+  };
+  const hit=async key=>{
+    const response=await fetch(api+'/hit/'+namespace+'/'+key,{cache:'no-store'});
+    if(!response.ok) throw new Error('Sayaç güncellenemedi');
+    const data=await response.json();
+    return Number(data.value||0);
+  };
+  const show=(el,n)=>{if(el)el.textContent=fmt(n);};
+  async function refreshLikes(){
+    const n=await getCount('likes');
+    show(count,n);show(navCount,n);
   }
-  function showCount(element,value){if(element) element.textContent=fmt(value);}
-  counterRequest('view',viewKey).then(value=>showCount(visitCount,value)).catch(()=>{
-    if(visitCount) visitCount.textContent='Şu an yüklenemedi';
-  });
-  counterRequest('vote',likeKey,true).then(value=>{
-    showCount(count,value);showCount(navCount,value);
-  }).catch(()=>{
-    if(count) count.textContent='Yüklenemedi';
-    if(navCount) navCount.textContent='—';
-  });
+  async function refreshVisits(){
+    const n=await getCount('visits');
+    show(visitCount,n);
+  }
+  // Her sayfa açılışında toplam ziyaret sayısını bir artır.
+  hit('visits').then(refreshVisits).catch(()=>{if(visitCount)visitCount.textContent='Şu an yüklenemedi';});
+  refreshLikes().catch(()=>{if(count)count.textContent='Yüklenemedi';if(navCount)navCount.textContent='—';});
   if(button){
     button.addEventListener('click',async()=>{
-      if(button.dataset.pending==='true') return;
+      if(button.dataset.pending==='true')return;
       button.dataset.pending='true';button.disabled=true;
       try{
-        const value=await counterRequest('vote',likeKey);
-        showCount(count,value);showCount(navCount,value);
+        await hit('likes');
+        await refreshLikes();
       }catch(error){
-        if(count) count.textContent='Tekrar deneyin';
+        if(count)count.textContent='Tekrar deneyin';
       }finally{
         button.disabled=false;delete button.dataset.pending;
       }
     });
   }
 })();
-</script>
+</script>>
 
 </body></html>
