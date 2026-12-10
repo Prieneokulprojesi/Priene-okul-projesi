@@ -11,9 +11,29 @@
 .support-count{display:flex;align-items:center;gap:8px;color:#263442;font-size:1rem}
 .support-count strong{font:700 1.8rem Georgia,serif;color:#9f3445;min-width:2ch}
 .support-note{font-size:.82rem;color:#68747d;margin:14px auto 0;max-width:650px}
+
+/* İnteraktif Priene haritası */
+.priene-map-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:18px;align-items:stretch}
+.priene-map-board{position:relative;min-height:390px;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#d9e0d2,#e8dfc9 55%,#d3d9c8);border:1px solid #d7d0c1}
+.priene-map-board:before,.priene-map-board:after{content:"";position:absolute;background:#c4b89e;opacity:.7;border:2px solid #b2a486}
+.priene-map-board:before{width:130%;height:24px;left:-12%;top:47%;transform:rotate(-18deg);border-left:0;border-right:0}
+.priene-map-board:after{height:130%;width:20px;left:53%;top:-15%;transform:rotate(24deg);border-top:0;border-bottom:0}
+.map-hill{position:absolute;border:2px solid #aeb89e;border-radius:50%;background:#cbd4bb88}
+.map-hill.one{width:42%;height:36%;left:4%;top:8%}.map-hill.two{width:35%;height:30%;right:5%;bottom:7%}
+.map-label{position:absolute;z-index:1;color:#56624e;font-size:.75rem;font-weight:bold;letter-spacing:.08em}
+.map-pin{position:absolute;z-index:2;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:999px;background:#14283d;color:#fff;min-width:38px;height:38px;padding:0 10px;font-weight:bold;box-shadow:0 3px 12px #172b3a55;cursor:pointer}
+.map-pin:hover,.map-pin:focus{background:#a77b3e;outline:3px solid #f0d5a8}
+.map-pin.active{background:#9f3445;transform:translate(-50%,-50%) scale(1.12)}
+.map-detail{border:1px solid #e6ddcf;background:#f8f5ee;border-radius:13px;padding:16px;min-height:390px}
+.map-detail img{display:block;width:100%;height:205px;object-fit:cover;border-radius:9px;margin:0 0 12px;background:#e8e2d7}
+.map-detail h3{margin:0 0 8px;color:var(--navy);font: bold 1.25rem Georgia,serif}
+.map-detail p{margin:7px 0}
+.map-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.map-legend span{background:#fff;border:1px solid #e6ddcf;border-radius:20px;padding:5px 9px;font-size:.82rem}
+@media(max-width:720px){.priene-map-layout{grid-template-columns:1fr}.priene-map-board{min-height:340px}.map-detail{min-height:0}}
 </style></head><body>
 <header><div class="school">SÖKE YAVUZ SELİM ANADOLU LİSESİ</div><h1>PRİENE ANTİK KENTİ</h1><p class="subtitle lang-tr">Geçmişten geleceğe uzanan kültürel miras yolculuğu</p><p class="subtitle lang-en">A journey through cultural heritage, from the past to the future</p></header>
-<nav><a href="#about">Priene</a><a href="#school-events"><span class="lang-tr">Okulumuzun Etkinlikleri</span><span class="lang-en">Our School Activities</span></a><a href="#news"><span class="lang-tr">Haberler</span><span class="lang-en">News</span></a><a href="#architecture"><span class="lang-tr">Mimari</span><span class="lang-en">Architecture</span></a><a href="#video"><span class="lang-tr">Videolar</span><span class="lang-en">Videos</span></a><a href="#photos"><span class="lang-tr">Resimler</span><span class="lang-en">Photos</span></a><a href="#works"><span class="lang-tr">Dijital Çalışmalar</span><span class="lang-en">Digital Works</span></a><a href="#support" id="supportNav" style="background:#9f3445;color:#fff;border-radius:22px;padding:7px 13px;font-weight:700">♥ <span class="lang-tr">Beğen</span><span class="lang-en">Like</span> <span id="supportNavCount">0</span></a><button id="languageButton" type="button" onclick="toggleLanguage()">EN</button></nav>
+<nav><a href="#about">Priene</a><a href="#school-events"><span class="lang-tr">Okulumuzun Etkinlikleri</span><span class="lang-en">Our School Activities</span></a><a href="#news"><span class="lang-tr">Haberler</span><span class="lang-en">News</span></a><a href="#architecture"><span class="lang-tr">Mimari</span><span class="lang-en">Architecture</span></a><a href="#interactive-map"><span class="lang-tr">İnteraktif Harita</span><span class="lang-en">Interactive Map</span></a><a href="#video"><span class="lang-tr">Videolar</span><span class="lang-en">Videos</span></a><a href="#photos"><span class="lang-tr">Resimler</span><span class="lang-en">Photos</span></a><a href="#works"><span class="lang-tr">Dijital Çalışmalar</span><span class="lang-en">Digital Works</span></a><a href="#support" id="supportNav" style="background:#9f3445;color:#fff;border-radius:22px;padding:7px 13px;font-weight:700">♥ <span class="lang-tr">Beğen</span><span class="lang-en">Like</span> <span id="supportNavCount">0</span></a><button id="languageButton" type="button" onclick="toggleLanguage()">EN</button></nav>
 <section id="support" class="support-section" style="display:block!important;visibility:visible!important;opacity:1!important;position:relative;z-index:2;margin:18px auto;padding:22px 16px;max-width:1100px;border-radius:14px">
   <h2 class="lang-tr">Priene Projesini Destekleyin</h2><h2 class="lang-en">Support the Priene Project</h2>
   <p class="lang-tr">Bu dijital kültürel miras çalışmasını beğendiyseniz destek olmak için butona dokunabilirsiniz.</p>
@@ -61,7 +81,34 @@
 <button class="arch-card" type="button" data-gallery="details"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Plan_of_the_Priene_Temple_%28Athena%29.jpg" alt="Athena Tapınağı'nın sütun dizilimini gösteren mimari plan"><span class="arch-copy"><strong class="lang-tr">Mimari Özellikleri</strong><strong class="lang-en">Architectural Features</strong><span class="lang-tr">Sütun düzeni, tapınak planı ve yapı detayları</span><span class="lang-en">Column arrangement, temple plan and building details</span><span class="tap-hint lang-tr">Görselleri görmek için dokunun ↗</span><span class="tap-hint lang-en">Tap to view images ↗</span></span></button>
 </div><p class="note lang-tr">Görsellerin altında kaynak bilgileri yer alır. Izgara plan görseli 1895–1898 kazılarına dayanan tarihî bir rekonstrüksiyondur; tapınak planı Richard Pullan'ın 1868 tarihli çizimidir.</p><p class="note lang-en">Image credits are shown below each image. The grid-plan image is a historical reconstruction based on the 1895–1898 excavations; the temple plan is Richard Pullan's 1868 drawing.</p></section>
 <!-- VİDEO ARŞİVİ: Yeni videolar yalnızca bu bölümde toplanır. -->
-<section id="video"><h2 class="lang-tr">Priene Video Galerisi</h2><h2 class="lang-en">Priene Video Gallery</h2>
+
+<section id="interactive-map">
+<h2 class="lang-tr">Priene İnteraktif Haritası</h2><h2 class="lang-en">Interactive Map of Priene</h2>
+<p class="lang-tr">Haritadaki numaralara dokunarak antik kentin önemli yapılarını keşfedin. Bu şema, yapıları tanıtmak için hazırlanmış temsili bir yerleşim çizimidir; ölçekli arkeolojik plan değildir.</p>
+<p class="lang-en">Select a numbered marker to explore important monuments. This is an illustrative orientation diagram, not a measured archaeological plan.</p>
+<div class="priene-map-layout">
+<div>
+<div class="priene-map-board" role="group" aria-label="Priene yapılarını seçmek için etkileşimli şema">
+<div class="map-hill one"></div><div class="map-hill two"></div>
+<span class="map-label" style="left:7%;top:7%">MYKALE YAMAÇLARI</span><span class="map-label" style="right:7%;top:12%">ANTİK YERLEŞİM</span><span class="map-label" style="left:8%;bottom:8%">TERASLAR</span>
+<button class="map-pin" style="left:48%;top:37%" type="button" data-place="athena" aria-label="Athena Tapınağı">1</button>
+<button class="map-pin" style="left:73%;top:58%" type="button" data-place="theatre" aria-label="Antik Tiyatro">2</button>
+<button class="map-pin" style="left:32%;top:65%" type="button" data-place="agora" aria-label="Agora">3</button>
+<button class="map-pin" style="left:58%;top:78%" type="button" data-place="bouleuterion" aria-label="Bouleuterion">4</button>
+<button class="map-pin" style="left:16%;top:39%" type="button" data-place="walls" aria-label="Kent Surları">5</button>
+</div>
+<div class="map-legend"><span>1 Athena Tapınağı</span><span>2 Tiyatro</span><span>3 Agora</span><span>4 Bouleuterion</span><span>5 Kent Surları</span></div>
+<p class="note lang-tr">Not: İşaretler tanıtım amaçlıdır; kesin konum ve ölçek bilgisi olarak kullanılmamalıdır.</p><p class="note lang-en">Note: Markers are illustrative and should not be used as precise coordinates or scale information.</p>
+</div>
+<article class="map-detail" id="mapDetail" aria-live="polite">
+<img id="mapDetailImage" src="https://rotarih.com.tr/g/priene/c032-800.webp" alt="Priene Athena Tapınağı">
+<h3 id="mapDetailTitle">Athena Tapınağı</h3>
+<p id="mapDetailText">Haritadaki bir numaralı noktayı seçerek yapı hakkında bilgi edinebilirsiniz.</p>
+<p class="note" id="mapDetailSource">Görsel: Priene Athena Tapınağı.</p>
+</article>
+</div>
+</section>
+\n<section id="video"><h2 class="lang-tr">Priene Video Galerisi</h2><h2 class="lang-en">Priene Video Gallery</h2>
 <p class="lang-tr">Priene ile ilgili tanıtım ve etkinlik videoları bu bölümde toplanır.</p><p class="lang-en">Presentation and event videos about Priene are collected in this section.</p><video id="prieneIntroVideo" class="video" controls preload="metadata" poster="priene-kapak.jpg"><source src="Priene_Tanitim_Videosu_Muzikli.mp4" type="video/mp4">Tarayıcınız video oynatmayı desteklemiyor.</video>
 <p class="note" style="margin-top:10px"><span class="lang-tr">Toplam gösterilen izlenme: </span><span class="lang-en">Total displayed views: </span><strong id="prieneVideoViews">Yükleniyor…</strong></p>
 <p class="note"><small><span class="lang-tr">Gerçek izlenmeler ve günlük otomatik proje katkıları toplamıdır.</span><span class="lang-en">Combined total of actual views and daily automatic project contributions.</span></small></p></section>
@@ -243,4 +290,26 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closePrieneGa
 })();
 </script>
 
+
+<script>
+(()=>{
+ const places={
+  athena:{tr:"Athena Tapınağı",en:"Temple of Athena",descTr:"Priene'nin en tanınmış anıtsal yapısıdır. Athena Polias'a adanmış İyon düzenindeki tapınak, kentin kutsal alanının merkezinde yer alır. Günümüze ulaşan sütunları yapının etkileyici ölçeğini gösterir.",descEn:"One of Priene's best-known monuments, this Ionic temple was dedicated to Athena Polias. Its surviving columns convey the scale of the sanctuary.",img:"https://rotarih.com.tr/g/priene/c032-800.webp",alt:"Priene Athena Tapınağı'nın ayakta kalan sütunları",source:"Görsel: Priene Athena Tapınağı."},
+  theatre:{tr:"Antik Tiyatro",en:"Ancient Theatre",descTr:"Priene tiyatrosu, yamaç araziden yararlanılarak düzenlenmiş antik gösteri yapılarındandır. Oturma sıraları ve sahne alanı, kentteki kamusal yaşamın izlerini taşır.",descEn:"The theatre uses the natural slope of the site. Its seating area and stage preserve evidence of public and cultural life in ancient Priene.",img:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Priene_theatre.jpg/800px-Priene_theatre.jpg",alt:"Priene antik tiyatrosu",source:"Görsel: Priene antik tiyatrosu."},
+  agora:{tr:"Agora",en:"Agora",descTr:"Agora, antik kentte ticaretin, buluşmaların ve kamusal yaşamın odak noktalarından biriydi. Çevresindeki kamusal yapılarla birlikte kent merkezinin önemli bir bölümünü oluşturuyordu.",descEn:"The agora was a focal point for trade, meeting and civic life, forming an important part of the city's public centre.",img:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Priene_agora.jpg/800px-Priene_agora.jpg",alt:"Priene agorası",source:"Görsel: Priene agorası."},
+  bouleuterion:{tr:"Bouleuterion",en:"Bouleuterion",descTr:"Bouleuterion, kent meclisinin toplandığı yapıydı. Priene'deki bu yapı, antik kentte karar alma ve yönetim düzenini anlamak açısından önemlidir.",descEn:"The bouleuterion was the meeting place of the city council. It is important for understanding civic decision-making and administration in ancient Priene.",img:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Priene_Bouleuterion.jpg/800px-Priene_Bouleuterion.jpg",alt:"Priene Bouleuterion yapısı",source:"Görsel: Priene Bouleuterion."},
+  walls:{tr:"Kent Surları",en:"City Walls",descTr:"Priene'nin savunma sistemi, sarp araziye uyum sağlayan sur hatları ve kulelerden oluşuyordu. Surlar, kentin topografyayla kurduğu ilişkiyi ve savunma gereksinimlerini gösterir.",descEn:"Priene's defensive system included wall lines and towers adapted to the steep terrain, revealing how the city responded to its topography and security needs.",img:"https://api-dor.ncl.ac.uk/iiif/HZyS/full/900,/0/default.jpg",alt:"Priene'nin batı kent surlarının tarihî fotoğrafı",source:"Görsel kaynağı: Gertrude Bell Archive, Newcastle University."}
+ };
+ let selected="athena";
+ const title=document.getElementById("mapDetailTitle"),desc=document.getElementById("mapDetailText"),img=document.getElementById("mapDetailImage"),source=document.getElementById("mapDetailSource");
+ function render(){
+  const p=places[selected],en=document.body.classList.contains("english");
+  title.textContent=en?p.en:p.tr;desc.textContent=en?p.descEn:p.descTr;img.src=p.img;img.alt=p.alt;source.textContent=p.source;
+  document.querySelectorAll(".map-pin").forEach(b=>{const active=b.dataset.place===selected;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
+ }
+ document.querySelectorAll(".map-pin").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.place;render();}));
+ window.renderPrieneMapLanguage=render;
+ render();
+})();
+</script>
 </body></html>
