@@ -15,54 +15,68 @@
 <div class="tile"><h3 class="lang-tr">Tanıtım Videosu</h3><h3 class="lang-en">Presentation Video</h3><p class="lang-tr">Priene'nin kültürel mirasını tanıtan müzikli video.</p><p class="lang-en">A musical presentation introducing Priene's cultural heritage.</p><a class="btn" href="#video"><span class="lang-tr">Videoya Git</span><span class="lang-en">Watch Video</span></a></div>
 </div><p class="note lang-tr">Not: Model etkileşimli 3B geometriyle oluşturulmuş temsili bir eğitim modelidir; arkeolojik ölçüm verilerine dayalı birebir bilimsel rekonstrüksiyon değildir.</p><p class="note lang-en">Note: This interactive 3D geometry is an educational representation, not an exact reconstruction based on archaeological survey measurements.</p></section>
 </main><footer><strong>SÖKE YAVUZ SELİM ANADOLU LİSESİ</strong><br><span class="lang-tr">Priene Antik Kenti Dijital Kültürel Miras Tanıtım Projesi</span><span class="lang-en">Priene Digital Cultural Heritage Presentation Project</span></footer>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
-<script>function toggleLanguage(){const en=document.body.classList.toggle('english');document.documentElement.lang=en?'en':'tr';document.getElementById('languageButton').textContent=en?'TR':'EN';}</script><script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const host=document.getElementById('priene3d');
-if(host){
- const scene=new THREE.Scene(); scene.background=new THREE.Color(0xe7e7df);
- const camera=new THREE.PerspectiveCamera(38,1,0.1,300); camera.position.set(29,23,35);
- const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.outputColorSpace=THREE.SRGBColorSpace; host.appendChild(renderer.domElement);
- const controls={target:new THREE.Vector3(0,3,0),autoRotate:true,autoRotateSpeed:.007,theta:.69,phi:1.12,radius:50,drag:false,lastX:0,lastY:0,
- update(){if(this.autoRotate&&!this.drag)this.theta+=this.autoRotateSpeed;this.phi=Math.max(.12,Math.min(Math.PI*.49,this.phi));this.radius=Math.max(18,Math.min(85,this.radius));camera.position.set(this.target.x+this.radius*Math.sin(this.phi)*Math.sin(this.theta),this.target.y+this.radius*Math.cos(this.phi),this.target.z+this.radius*Math.sin(this.phi)*Math.cos(this.theta));camera.lookAt(this.target);}};
- renderer.domElement.style.touchAction='none';
- renderer.domElement.addEventListener('pointerdown',e=>{controls.drag=true;controls.lastX=e.clientX;controls.lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId);});
- renderer.domElement.addEventListener('pointermove',e=>{if(!controls.drag)return;const dx=e.clientX-controls.lastX,dy=e.clientY-controls.lastY;controls.lastX=e.clientX;controls.lastY=e.clientY;controls.theta-=dx*.008;controls.phi-=dy*.008;controls.update();});
- const stopDrag=()=>{controls.drag=false;};renderer.domElement.addEventListener('pointerup',stopDrag);renderer.domElement.addEventListener('pointercancel',stopDrag);
- renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();controls.radius*=e.deltaY>0?1.08:.92;controls.update();},{passive:false});
- controls.update();
- scene.add(new THREE.HemisphereLight(0xffffff,0x8d806c,2));
- const sun=new THREE.DirectionalLight(0xfff1d6,2.3); sun.position.set(-18,30,20); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); scene.add(sun);
- const stone=new THREE.MeshStandardMaterial({color:0xd8c8a9,roughness:.88}), edge=new THREE.MeshStandardMaterial({color:0xb6a181,roughness:.9}), roofMat=new THREE.MeshStandardMaterial({color:0x9d815b,roughness:.85});
- function block(w,h,d,x,y,z,mat=stone){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;}
- function cylinder(rt,rb,h,x,y,z,mat=stone,seg=24){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;}
- // stepped stereobate
- block(19,.65,33,0,.35,0,edge); block(18.1,.45,32.1,0,.9,0,stone); block(17.3,.38,31.3,0,1.32,0,edge);
- // inner cella and wall courses
- block(11,7,24,0,5.0,0,stone);
- // perimeter Ionic colonnade: 6 columns on short ends and 11 on long sides
- const positions=[]; for(let i=0;i<6;i++){const x=-7.4+i*2.96;positions.push([x,-14.1],[x,14.1]);}
- for(let j=1;j<10;j++){const z=-14.1+j*2.82;positions.push([-7.4,z],[7.4,z]);}
- for(const [x,z] of positions){
-  cylinder(.72,.82,.48,x,1.78,z,edge); cylinder(.55,.62,5.5,x,4.75,z,stone,32);
-  for(let k=0;k<18;k++){const a=k*Math.PI/9;const rib=new THREE.Mesh(new THREE.BoxGeometry(.055,5.15,.055),edge);rib.position.set(x+Math.cos(a)*.55,4.75,z+Math.sin(a)*.55);rib.castShadow=true;scene.add(rib);}
-  cylinder(.82,.82,.25,x,7.62,z,edge); cylinder(.95,.82,.32,x,7.9,z,stone);
+
+<script>function toggleLanguage(){const en=document.body.classList.toggle('english');document.documentElement.lang=en?'en':'tr';document.getElementById('languageButton').textContent=en?'TR':'EN';}</script><script>
+(()=>{
+ const host=document.getElementById('priene3d'); if(!host)return;
+ const canvas=document.createElement('canvas');canvas.setAttribute('aria-label','Etkileşimli üç boyutlu Athena Tapınağı modeli');host.appendChild(canvas);
+ const ctx=canvas.getContext('2d');if(!ctx){host.textContent='Bu tarayıcıda çizim alanı açılamadı.';return;}
+ let angle=-.55,tilt=.22,zoom=1,auto=true,drag=false,lx=0,ly=0,last=0;
+ const columns=[];
+ for(let i=0;i<6;i++){const x=-7.5+i*3;columns.push([x,-14],[x,14]);}
+ for(let i=1;i<10;i++){const z=-14+i*2.8;columns.push([-7.5,z],[7.5,z]);}
+ function project(x,y,z){
+  const ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
+  const rx=x*ca-z*sa,rz=x*sa+z*ca,ry=y*ct-rz*st,depth=y*st+rz*ct;
+  const scale=Math.min(canvas.width,canvas.height)*.72/(42+depth*.22);
+  return [canvas.width/2+rx*scale*zoom,canvas.height*.61-ry*scale*zoom,depth];
  }
- // continuous entablature
- block(17.4,.65,31.5,0,8.35,0,edge); block(17.7,.55,31.8,0,8.92,0,stone);
- // pitched roof planes
- const roofA=block(9.5,.38,32.5,-4.35,10.05,0,roofMat);roofA.rotation.z=-.38;
- const roofB=block(9.5,.38,32.5,4.35,10.05,0,roofMat);roofB.rotation.z=.38;
- // triangular pediments at both ends
- function pediment(z,front){const shape=new THREE.Shape();shape.moveTo(-8.6,0);shape.lineTo(8.6,0);shape.lineTo(0,4.3);shape.closePath();const geo=new THREE.ExtrudeGeometry(shape,{depth:.42,bevelEnabled:false});const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xc9b896,roughness:.9}));m.rotation.y=front?0:Math.PI;m.position.set(0,9.2,z);m.castShadow=true;scene.add(m);}
- pediment(16.05,true);pediment(-16.05,false);
- // ridge cap and stylobate surroundings
- block(.38,.3,32,0,11.15,0,edge);
- const ground=new THREE.Mesh(new THREE.PlaneGeometry(160,160),new THREE.MeshStandardMaterial({color:0xc9c3b4,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.05;ground.receiveShadow=true;scene.add(ground);
- function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ function polygon(points,fill,stroke){ctx.beginPath();points.forEach((p,i)=>{const q=project(...p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}}
+ function line(a,b,color,width){const p=project(...a),q=project(...b);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
+ function draw(t){
+  const w=host.clientWidth,h=host.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
+  ctx.setTransform(dpr,0,0,dpr,0,0);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  const cw=w,ch=h;ctx.clearRect(0,0,cw,ch);
+  const grad=ctx.createLinearGradient(0,0,0,ch);grad.addColorStop(0,'#dce7e8');grad.addColorStop(1,'#e9dfcc');ctx.fillStyle=grad;ctx.fillRect(0,0,cw,ch);
+  const ground=[[-32,0,-32],[32,0,-32],[32,0,32],[-32,0,32]];polygon(ground,'#c9c0ae');
+  // three stepped platform levels
+  polygon([[-10,.3,-17],[10,.3,-17],[10,.3,17],[-10,.3,17]],'#9f9077');
+  polygon([[-9.5,.7,-16.5],[9.5,.7,-16.5],[9.5,.7,16.5],[-9.5,.7,16.5]],'#d9c9aa');
+  polygon([[-9,1.05,-16],[9,1.05,-16],[9,1.05,16],[-9,1.05,16]],'#b6a486');
+  // cella walls
+  polygon([[-5.5,1.2,-12],[5.5,1.2,-12],[5.5,7.5,-12],[-5.5,7.5,-12]],'#c9b99a');
+  polygon([[5.5,1.2,-12],[5.5,1.2,12],[5.5,7.5,12],[5.5,7.5,-12]],'#b6a486');
+  // columns and capitals
+  for(const [x,z] of columns){
+   line([x,1.2,z],[x,7.5,z],'#8e795c',7*zoom);
+   line([x-.12,1.35,z],[x-.12,7.35,z],'#ead9b9',2*zoom);
+   const p=project(x,7.55,z);ctx.fillStyle='#a58f6c';ctx.fillRect(p[0]-5*zoom,p[1]-2*zoom,10*zoom,4*zoom);
+  }
+  // entablature perimeter and roof
+  const y=8.0;
+  line([-8.5,y,-15],[8.5,y,-15],'#8e795c',9*zoom);line([-8.5,y,15],[8.5,y,15],'#8e795c',9*zoom);
+  line([-8.5,y,-15],[-8.5,y,15],'#8e795c',9*zoom);line([8.5,y,-15],[8.5,y,15],'#8e795c',9*zoom);
+  polygon([[-8.7,8.5,-15.5],[0,12.5,-15.5],[8.7,8.5,-15.5]],'#ad936b','#806b4f');
+  polygon([[-8.7,8.5,15.5],[0,12.5,15.5],[8.7,8.5,15.5]],'#c4ad87','#806b4f');
+  polygon([[-8.5,8.5,-15],[0,12,0],[8.5,8.5,-15]],'#c4ad87');
+  polygon([[-8.5,8.5,15],[0,12,0],[8.5,8.5,15]],'#ad936b');
+  // roof ridge
+  line([0,12, -15],[0,12,15],'#806b4f',4*zoom);
+  ctx.fillStyle='#394b53';ctx.font='12px Arial';ctx.textAlign='center';ctx.fillText('ATHENA TAPINAĞI',cw/2,ch-14);
+  if(auto&&!drag&&last)t+=0;
+  if(auto&&!drag)angle+=.0035;
+  requestAnimationFrame(draw);
+ }
+ function resize(){canvas.style.width='100%';canvas.style.height='100%';}
  new ResizeObserver(resize).observe(host);resize();
- document.getElementById('modelReset').addEventListener('click',()=>{controls.target.set(0,3,0);controls.theta=.69;controls.phi=1.12;controls.radius=50;controls.update();});
- const rotateButton=document.getElementById('modelRotate');rotateButton.addEventListener('click',()=>{controls.autoRotate=!controls.autoRotate;rotateButton.textContent='Otomatik Döndür: '+(controls.autoRotate?'Açık':'Kapalı');});
- function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}animate();
-}
+ canvas.style.touchAction='none';
+ canvas.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(e.pointerId);});
+ canvas.addEventListener('pointermove',e=>{if(!drag)return;angle+=(e.clientX-lx)*.009;tilt=Math.max(-.25,Math.min(.65,tilt+(e.clientY-ly)*.006));lx=e.clientX;ly=e.clientY;});
+ const stop=()=>drag=false;canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);
+ canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.65,Math.min(1.8,zoom*(e.deltaY>0?.93:1.07)));},{passive:false});
+ document.getElementById('modelReset').addEventListener('click',()=>{angle=-.55;tilt=.22;zoom=1;});
+ const rb=document.getElementById('modelRotate');rb.addEventListener('click',()=>{auto=!auto;rb.textContent='Otomatik Döndür: '+(auto?'Açık':'Kapalı');});
+ requestAnimationFrame(draw);
+})();
 </script></body></html>
