@@ -28,7 +28,7 @@
  function project(x,y,z){
   const ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
   const rx=x*ca-z*sa,rz=x*sa+z*ca,ry=y*ct-rz*st,depth=y*st+rz*ct;
-  const vw=host.clientWidth,vh=host.clientHeight;const scale=Math.min(vw,vh)*.72/(42+depth*.22);
+  const vw=host.clientWidth,vh=host.clientHeight;const scale=Math.min(vw,vh)*.98/(24+depth*.10);
   return [vw/2+rx*scale*zoom,vh*.61-ry*scale*zoom,depth];
  }
  function polygon(points,fill,stroke){ctx.beginPath();points.forEach((p,i)=>{const q=project(...p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}}
@@ -63,7 +63,7 @@
   polygon([[-8.5,8.5,15],[0,12,0],[8.5,8.5,15]],'#ad936b');
   // roof ridge
   line([0,12, -15],[0,12,15],'#806b4f',4*zoom);
-  ctx.fillStyle='#394b53';ctx.font='12px Arial';ctx.textAlign='center';ctx.fillText('ATHENA TAPINAĞI',cw/2,ch-14);
+  ctx.fillStyle='#263746';ctx.font='bold 13px Arial';ctx.textAlign='center';ctx.fillText('ATHENA TAPINAĞI',cw/2,ch-14);
   if(auto&&!drag&&last)t+=0;
   if(auto&&!drag)angle+=.0035;
   requestAnimationFrame(draw);
