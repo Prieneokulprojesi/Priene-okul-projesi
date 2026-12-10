@@ -167,6 +167,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closePrieneGa
   const api='https://abacus.jasoncameron.dev';
   const getCount=async key=>{
     const response=await fetch(api+'/get/'+namespace+'/'+key,{cache:'no-store'});
+    if(response.status===404) return 0;
     if(!response.ok) throw new Error('Sayaç okunamadı');
     const data=await response.json();
     return Number(data.value||0);
@@ -204,6 +205,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closePrieneGa
     });
   }
 })();
-</script>>
+</script>
 
 </body></html>
