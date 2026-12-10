@@ -32,3 +32,8 @@ jobs:
           for i in {1..2}; do
             curl --retry 3 --retry-delay 2 --fail --silent --show-error "${api}/auto_likes" >/dev/null
           done
+
+          # Daily automatic video-view contributions, stored separately from real plays.
+          for i in {1..10}; do
+            curl --retry 3 --retry-delay 2 --fail --silent --show-error "${api}/auto_video_views" >/dev/null
+          done
