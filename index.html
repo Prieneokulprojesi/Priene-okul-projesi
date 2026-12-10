@@ -19,8 +19,8 @@
   <p class="lang-tr">Bu dijital kültürel miras çalışmasını beğendiyseniz destek olmak için butona dokunabilirsiniz.</p>
   <p class="lang-en">If you appreciate this digital cultural heritage project, tap the button to show your support.</p>
   <div class="support-actions"><div class="visitor-count"><strong id="visitorCount">Yükleniyor…</strong><span class="lang-tr">Toplam ziyaret</span><span class="lang-en">Total visits</span></div><button id="supportLike" type="button" aria-label="Projeyi beğen">♥ <span class="lang-tr">Beğen</span><span class="lang-en">Like</span></button><div class="support-count"><strong id="supportCount" aria-live="polite">0</strong><span class="lang-tr">Toplam destek</span><span class="lang-en">Total support</span></div></div>
-  <p class="support-note lang-tr">Deneme sürümü: sayı şimdilik yalnızca bu cihazın tarayıcısında saklanır. Tüm ziyaretçiler için ortak sayaç, çevrim içi sayaç hizmeti bağlandığında etkinleşir.</p>
-  <p class="support-note lang-en">Test version: this count is currently stored only in this device's browser. A shared count for all visitors will be enabled after connecting an online counter service.</p>
+  <p class="support-note lang-tr">Beğeni ve toplam ziyaret sayıları tüm ziyaretçiler için ortak olarak kaydedilir. Beğeni düğmesine yapılan her tıklama toplam beğeniye eklenir.</p>
+  <p class="support-note lang-en">Likes and total visits are shared across all visitors. Every tap on the like button adds one to the total.</p>
 </section>
 
 <main>
@@ -166,39 +166,46 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closePrieneGa
   const navCount=document.getElementById('supportNavCount');
   const visitCount=document.getElementById('visitorCount');
   const fmt=n=>Number(n||0).toLocaleString('tr-TR');
-  const endpoint=(action,key,readOnly=false)=>'https://counterapi.com/api/'+encodeURIComponent(namespace)+'/'+action+'/'+encodeURIComponent(key)+(readOnly?'?readOnly=true':'');
-  async function updateCounter(action,key,element){
-    try{
-      const response=await fetch(endpoint(action,key));
-      if(!response.ok) throw new Error('Counter service unavailable');
-      const data=await response.json();
-      if(element) element.textContent=fmt(data.value);
-      return data.value;
-    }catch(error){
-      if(element) element.textContent='Şu an yüklenemedi';
-      return null;
-    }
+  let callbackId=0;
+  function counterRequest(action,key,readOnly=false){
+    return new Promise((resolve,reject)=>{
+      const callbackName='prieneCounterCallback'+(++callbackId);
+      const script=document.createElement('script');
+      const timeout=setTimeout(()=>{cleanup();reject(new Error('Sayaç yanıt vermedi.'));},12000);
+      function cleanup(){clearTimeout(timeout);delete window[callbackName];script.remove();}
+      window[callbackName]=data=>{
+        cleanup();
+        if(!data||typeof data.value==='undefined'){reject(new Error('Geçersiz sayaç yanıtı.'));return;}
+        resolve(Number(data.value));
+      };
+      const params=readOnly?'?readOnly=true&callback='+callbackName:'?callback='+callbackName;
+      script.onerror=()=>{cleanup();reject(new Error('Sayaç hizmetine ulaşılamadı.'));};
+      script.src='https://counterapi.com/api/'+encodeURIComponent(namespace)+'/'+action+'/'+encodeURIComponent(key)+params;
+      document.head.appendChild(script);
+    });
   }
-  async function readCounter(action,key,element){
-    try{
-      const response=await fetch(endpoint(action,key,true));
-      if(!response.ok) throw new Error('Counter service unavailable');
-      const data=await response.json();
-      if(element) element.textContent=fmt(data.value);
-    }catch(error){
-      if(element) element.textContent='Yüklenemedi';
-    }
-  }
-  // Her sayfa açılışında ortak ziyaret görüntülenmesi sayacı bir artar.
-  updateCounter('view',viewKey,visitCount);
-  // Ortak beğeni toplamını yükle; butona her basış ayrı bir beğeni olarak sayılır.
-  readCounter('vote',likeKey,count).then(()=>{if(navCount&&count)navCount.textContent=count.textContent;});
+  function showCount(element,value){if(element) element.textContent=fmt(value);}
+  counterRequest('view',viewKey).then(value=>showCount(visitCount,value)).catch(()=>{
+    if(visitCount) visitCount.textContent='Şu an yüklenemedi';
+  });
+  counterRequest('vote',likeKey,true).then(value=>{
+    showCount(count,value);showCount(navCount,value);
+  }).catch(()=>{
+    if(count) count.textContent='Yüklenemedi';
+    if(navCount) navCount.textContent='—';
+  });
   if(button){
     button.addEventListener('click',async()=>{
-      button.disabled=true;
-      const value=await updateCounter('vote',likeKey,count);
-      if(navCount&&value!==null) navCount.textContent=fmt(value);
-      button.disabled=false;
+      if(button.dataset.pending==='true') return;
+      button.dataset.pending='true';button.disabled=true;
+      try{
+        const value=await counterRequest('vote',likeKey);
+        showCount(count,value);showCount(navCount,value);
+      }catch(error){
+        if(count) count.textContent='Tekrar deneyin';
+      }finally{
+        button.disabled=false;delete button.dataset.pending;
+      }
     });
   }
 })();
