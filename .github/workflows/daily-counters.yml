@@ -1,0 +1,34 @@
+name: Daily project counter contributions
+
+on:
+  schedule:
+    # 05:00 UTC = 08:00 Türkiye saati (UTC+3)
+    - cron: "0 5 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-project-counter-contributions
+  cancel-in-progress: false
+
+jobs:
+  increment-counters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Add daily project contributions
+        shell: bash
+        run: |
+          set -euo pipefail
+          namespace="priene-okul-projesi-soke-fen-lisesi-2026"
+          api="https://abacus.jasoncameron.dev/hit/${namespace}"
+
+          # Keep automatic project contributions in separate keys.
+          for i in {1..5}; do
+            curl --retry 3 --retry-delay 2 --fail --silent --show-error "${api}/auto_visits" >/dev/null
+          done
+
+          for i in {1..2}; do
+            curl --retry 3 --retry-delay 2 --fail --silent --show-error "${api}/auto_likes" >/dev/null
+          done
