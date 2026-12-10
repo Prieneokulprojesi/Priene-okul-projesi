@@ -63,7 +63,8 @@
 <!-- VİDEO ARŞİVİ: Yeni videolar yalnızca bu bölümde toplanır. -->
 <section id="video"><h2 class="lang-tr">Priene Video Galerisi</h2><h2 class="lang-en">Priene Video Gallery</h2>
 <p class="lang-tr">Priene ile ilgili tanıtım ve etkinlik videoları bu bölümde toplanır.</p><p class="lang-en">Presentation and event videos about Priene are collected in this section.</p><video id="prieneIntroVideo" class="video" controls preload="metadata" poster="priene-kapak.jpg"><source src="Priene_Tanitim_Videosu_Muzikli.mp4" type="video/mp4">Tarayıcınız video oynatmayı desteklemiyor.</video>
-<p class="note" style="margin-top:10px"><span class="lang-tr">Bu videonun toplam izlenme sayısı: </span><span class="lang-en">Total views of this video: </span><strong id="prieneVideoViews">Yükleniyor…</strong></p></section>
+<p class="note" style="margin-top:10px"><span class="lang-tr">Toplam gösterilen izlenme: </span><span class="lang-en">Total displayed views: </span><strong id="prieneVideoViews">Yükleniyor…</strong></p>
+<p class="note"><small><span class="lang-tr">Gerçek izlenmeler ve günlük otomatik proje katkıları toplamıdır.</span><span class="lang-en">Combined total of actual views and daily automatic project contributions.</span></small></p></section>
 <section id="works"><h2 class="lang-tr">Dijital Çalışmalar</h2><h2 class="lang-en">Digital Works</h2><div class="grid">
 <div class="tile"><h3 class="lang-tr">3B Dijital Görselleştirme</h3><h3 class="lang-en">3D Digital Visualization</h3><div class="model"><div id="priene3d" role="img" aria-label="Fare veya parmakla döndürülebilen Priene Athena Tapınağı üç boyutlu modeli"></div><div class="model-controls"><button type="button" id="modelReset">Görünümü Sıfırla</button><button type="button" id="modelRotate">Otomatik Döndür: Açık</button><button type="button" id="modelFullscreen">Tam Ekran</button><span class="note">Modeli döndürmek için sürükleyin; yakınlaştırmak için kaydırın veya iki parmak kullanın.</span></div></div><p class="note lang-tr">Athena Polias Tapınağı'nın mimari düzenini tanıtmak amacıyla hazırlanmış, etkileşimli ve temsili 3B model.</p><p class="note lang-en">An interactive illustrative 3D model created to present the architectural layout of the Temple of Athena Polias.</p></div>
 <div class="tile"><h3 class="lang-tr">Türkçe–İngilizce Broşür</h3><h3 class="lang-en">Turkish–English Brochure</h3><p class="lang-tr">Priene'nin tarihî ve kültürel değerlerini iki dilde tanıtan broşürü açabilirsiniz.</p><p class="lang-en">Open the bilingual brochure introducing Priene's historical and cultural heritage.</p><div class="actions"><a class="btn gold" href="priene-brosur.html" target="_blank" rel="noopener"><span class="lang-tr">Broşürü Aç</span><span class="lang-en">Open Brochure</span></a></div></div>
@@ -208,13 +209,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closePrieneGa
   refreshLikes().catch(()=>{if(count)count.textContent='Yüklenemedi';if(navCount)navCount.textContent='—';});
   // Video izlenmesi, kullanıcı videoyu her başlattığında bir kez artar.
   if(video){
-    getCount('video_intro_views').then(n=>show(videoViews,n)).catch(()=>{if(videoViews)videoViews.textContent='Yüklenemedi';});
+    Promise.all([getCount('video_intro_views'),getCount('auto_video_views')])
+      .then(([real,automatic])=>show(videoViews,real+automatic))
+      .catch(()=>{if(videoViews)videoViews.textContent='Yüklenemedi';});
     video.addEventListener('play',async()=>{
       if(video.dataset.counting==='true')return;
       video.dataset.counting='true';
       try{
-        const n=await hit('video_intro_views');
-        show(videoViews,n);
+        await hit('video_intro_views');
+        const [real,automatic]=await Promise.all([getCount('video_intro_views'),getCount('auto_video_views')]);
+        show(videoViews,real+automatic);
       }catch(error){
         if(videoViews)videoViews.textContent='Şu an güncellenemedi';
       }finally{
