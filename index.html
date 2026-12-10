@@ -128,4 +128,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closePrieneGa
  const fsButton=document.getElementById('modelFullscreen'),modelBox=host.parentElement;fsButton.addEventListener('click',async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();}else if(modelBox.requestFullscreen){await modelBox.requestFullscreen();}else{fsButton.textContent='Tam ekran desteklenmiyor';}}catch(e){fsButton.textContent='Tam ekran açılamadı';}});document.addEventListener('fullscreenchange',()=>{fsButton.textContent=document.fullscreenElement?'Tam Ekrandan Çık':'Tam Ekran';});
  requestAnimationFrame(draw);
 })();
-</script></body></html>
+</script>
+<footer style="margin-top:48px;padding:26px 18px;text-align:center;background:#172b3a;color:#eaf0f3;border-top:3px solid #b99a63">
+  <div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#c9b58e;margin-bottom:8px">Proje Web Sitesi Tasarımı ve Geliştirilmesi</div>
+  <div style="font-size:18px;font-weight:700;letter-spacing:.6px">RIFAT AKKIN</div>
+  <div style="font-size:14px;margin-top:5px;color:#e0e7eb">Söke Fen Lisesi · Matematik Öğretmeni</div>
+</footer>
+</body></html>
