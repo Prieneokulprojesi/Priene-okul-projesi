@@ -28,8 +28,8 @@
  function project(x,y,z){
   const ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
   const rx=x*ca-z*sa,rz=x*sa+z*ca,ry=y*ct-rz*st,depth=y*st+rz*ct;
-  const scale=Math.min(canvas.width,canvas.height)*.72/(42+depth*.22);
-  return [canvas.width/2+rx*scale*zoom,canvas.height*.61-ry*scale*zoom,depth];
+  const vw=host.clientWidth,vh=host.clientHeight;const scale=Math.min(vw,vh)*.72/(42+depth*.22);
+  return [vw/2+rx*scale*zoom,vh*.61-ry*scale*zoom,depth];
  }
  function polygon(points,fill,stroke){ctx.beginPath();points.forEach((p,i)=>{const q=project(...p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}}
  function line(a,b,color,width){const p=project(...a),q=project(...b);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
