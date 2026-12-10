@@ -14,6 +14,15 @@
 </style></head><body>
 <header><div class="school">SÖKE YAVUZ SELİM ANADOLU LİSESİ</div><h1>PRİENE ANTİK KENTİ</h1><p class="subtitle lang-tr">Geçmişten geleceğe uzanan kültürel miras yolculuğu</p><p class="subtitle lang-en">A journey through cultural heritage, from the past to the future</p></header>
 <nav><a href="#about">Priene</a><a href="#history"><span class="lang-tr">Tarihî Fotoğraflar</span><span class="lang-en">Historic Photos</span></a><a href="#school-events"><span class="lang-tr">Okulumuzun Etkinlikleri</span><span class="lang-en">Our School Activities</span></a><a href="#news"><span class="lang-tr">Haberler</span><span class="lang-en">News</span></a><a href="#architecture"><span class="lang-tr">Mimari</span><span class="lang-en">Architecture</span></a><a href="#video"><span class="lang-tr">Tanıtım Videosu</span><span class="lang-en">Video</span></a><a href="#works"><span class="lang-tr">Dijital Çalışmalar</span><span class="lang-en">Digital Works</span></a><button id="languageButton" type="button" onclick="toggleLanguage()">EN</button></nav>
+<section id="support" class="support-section">
+  <h2 class="lang-tr">Priene Projesini Destekleyin</h2><h2 class="lang-en">Support the Priene Project</h2>
+  <p class="lang-tr">Bu dijital kültürel miras çalışmasını beğendiyseniz destek olmak için butona dokunabilirsiniz.</p>
+  <p class="lang-en">If you appreciate this digital cultural heritage project, tap the button to show your support.</p>
+  <div class="support-actions"><button id="supportLike" type="button" aria-label="Projeyi beğen">♥ <span class="lang-tr">Beğen</span><span class="lang-en">Like</span></button><div class="support-count"><strong id="supportCount" aria-live="polite">0</strong><span class="lang-tr">Toplam destek</span><span class="lang-en">Total support</span></div></div>
+  <p class="support-note lang-tr">Deneme sürümü: sayı şimdilik yalnızca bu cihazın tarayıcısında saklanır. Tüm ziyaretçiler için ortak sayaç, çevrim içi sayaç hizmeti bağlandığında etkinleşir.</p>
+  <p class="support-note lang-en">Test version: this count is currently stored only in this device's browser. A shared count for all visitors will be enabled after connecting an online counter service.</p>
+</section>
+
 <main>
 <section id="about"><h2 class="lang-tr">Priene Antik Kenti</h2><h2 class="lang-en">The Ancient City of Priene</h2><p class="lead lang-tr">Priene, Aydın'ın Söke ilçesine bağlı Güllübahçe yakınlarında, Mykale (Samsun) Dağı'nın güney eteklerinde yer alan önemli bir antik İyonya kentidir. Düzenli kent planı, teraslı yerleşimi ve anıtsal yapılarıyla antik çağ şehircilik tarihinin dikkat çekici örneklerinden biridir.</p><p class="lead lang-en">Priene is an important ancient Ionian city near Güllübahçe in Söke, Aydın, on the southern slopes of Mount Mycale. Its planned urban layout, terraced settlement and monumental buildings make it a remarkable example of ancient urban design.</p><p class="lang-tr">Büyük Menderes'in taşıdığı alüvyonlar kıyı çizgisini zamanla değiştirmiş; antik dönemde denizle ilişkili olan kent günümüzde kıyıdan içeride kalmıştır.</p><p class="lang-en">Sediments carried by the Büyük Menderes River gradually changed the coastline. Once connected to the sea in antiquity, the city now lies inland.</p></section>
 
@@ -48,14 +57,7 @@
 <div class="tile"><h3 class="lang-tr">Tanıtım Videosu</h3><h3 class="lang-en">Presentation Video</h3><p class="lang-tr">Priene'nin kültürel mirasını tanıtan müzikli video.</p><p class="lang-en">A musical presentation introducing Priene's cultural heritage.</p><a class="btn" href="#video"><span class="lang-tr">Videoya Git</span><span class="lang-en">Watch Video</span></a></div>
 </div><p class="note lang-tr">Not: Model etkileşimli 3B geometriyle oluşturulmuş temsili bir eğitim modelidir; arkeolojik ölçüm verilerine dayalı birebir bilimsel rekonstrüksiyon değildir.</p><p class="note lang-en">Note: This interactive 3D geometry is an educational representation, not an exact reconstruction based on archaeological survey measurements.</p></section>
 
-<section id="support" class="support-section">
-  <h2 class="lang-tr">Priene Projesini Destekleyin</h2><h2 class="lang-en">Support the Priene Project</h2>
-  <p class="lang-tr">Bu dijital kültürel miras çalışmasını beğendiyseniz destek olmak için butona dokunabilirsiniz.</p>
-  <p class="lang-en">If you appreciate this digital cultural heritage project, tap the button to show your support.</p>
-  <div class="support-actions"><button id="supportLike" type="button" aria-label="Projeyi beğen">♥ <span class="lang-tr">Beğen</span><span class="lang-en">Like</span></button><div class="support-count"><strong id="supportCount" aria-live="polite">0</strong><span class="lang-tr">Toplam destek</span><span class="lang-en">Total support</span></div></div>
-  <p class="support-note lang-tr">Deneme sürümü: sayı şimdilik yalnızca bu cihazın tarayıcısında saklanır. Tüm ziyaretçiler için ortak sayaç, çevrim içi sayaç hizmeti bağlandığında etkinleşir.</p>
-  <p class="support-note lang-en">Test version: this count is currently stored only in this device's browser. A shared count for all visitors will be enabled after connecting an online counter service.</p>
-</section>
+
 
 </main>
 <div id="prieneGallery" class="gallery-modal" role="dialog" aria-modal="true" aria-labelledby="galleryTitle" onclick="if(event.target===this)closePrieneGallery()"><div class="gallery-panel"><div class="gallery-head"><h2 id="galleryTitle">Priene Görsel Galerisi</h2><button type="button" class="gallery-close" onclick="closePrieneGallery()">Kapat ✕</button></div><p id="galleryIntro" class="note"></p><div id="galleryImages" class="gallery-images"></div></div></div>
