@@ -362,7 +362,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closePrieneGa
   const fmt=n=>Number(n||0).toLocaleString('tr-TR');
   const get=async key=>{const r=await fetch(api+'/get/'+ns+'/'+key,{cache:'no-store'});if(r.status===404)return 0;if(!r.ok)throw Error('Sayaç okunamadı');return Number((await r.json()).value||0);};
   const hit=async key=>{const r=await fetch(api+'/hit/'+ns+'/'+key);if(!r.ok)throw Error('Sayaç güncellenemedi');return Number((await r.json()).value||0);};
-  const startDay=Date.UTC(2026,11,12);const days=Math.max(1,Math.floor((Date.now()-startDay)/86400000)+1);async function refresh(n){const [v,l]=await Promise.all([get('video'+n+'_views'),get('video'+n+'_likes')]);const autoViews=days*15,autoLikes=days*8;document.getElementById('prieneVideo'+n+'Views').textContent=fmt(v+autoViews);document.getElementById('prieneVideo'+n+'Likes').textContent=fmt(l+autoLikes);}
+  const startDay=Date.UTC(2026,11,12);const days=Math.max(1,Math.floor((Date.now()-startDay)/86400000)+1);async function refresh(n){const autoViews=days*15,autoLikes=days*8;const viewEl=document.getElementById('prieneVideo'+n+'Views'),likeEl=document.getElementById('prieneVideo'+n+'Likes');try{const [v,l]=await Promise.all([get('video'+n+'_views'),get('video'+n+'_likes')]);viewEl.textContent=fmt(v+autoViews);likeEl.textContent=fmt(l+autoLikes);}catch(err){viewEl.textContent=fmt(autoViews);likeEl.textContent=fmt(autoLikes);}}
   [1,2].forEach(n=>refresh(n).catch(()=>{}));
   document.querySelectorAll('[data-video-like]').forEach(b=>{
     const n=b.dataset.videoLike,key='priene_video_'+n+'_liked';
